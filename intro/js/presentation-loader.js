@@ -39,7 +39,12 @@
   var SB_URL  = 'https://znlglyeaceenywgkfhid.supabase.co'
   var SB_ANON = 'sb_publishable_QO1RQqlZpVjriLlLzl55iA_jbFO5XSN'
 
-  fetch(SB_URL + '/rest/v1/presentations?id=eq.' + encodeURIComponent(pid) + '&select=slide_texts', {
+  // Try slug first, then fall back to id
+  var isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(pid)
+  var query = isUUID
+    ? '/rest/v1/presentations?id=eq.' + encodeURIComponent(pid) + '&select=slide_texts'
+    : '/rest/v1/presentations?slug=eq.' + encodeURIComponent(pid) + '&select=slide_texts'
+  fetch(SB_URL + query, {
     headers: { 'apikey': SB_ANON, 'Content-Type': 'application/json' }
   })
   .then(function(r) { return r.json() })

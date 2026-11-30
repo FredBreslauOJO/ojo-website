@@ -328,7 +328,7 @@ img{display:block;max-width:100%}
     </nav>
     <div class="side__foot">
       <a href="index.html" target="_blank" rel="noopener" class="side__site">Ver site ↗</a>
-      <p class="side__build">build 1e2d0d4+ · 30/11 15:16</p>
+      <p class="side__build">build bcb459f+ · 30/11 17:19</p>
       <p class="side__user" id="userEmail"></p>
       <button class="side__logout" id="logoutBtn">Sair</button>
     </div>
@@ -531,6 +531,14 @@ img{display:block;max-width:100%}
         <div class="f" style="margin-bottom:16px">
           <span>Nome da apresentação *</span>
           <input name="pres_name" maxlength="120" required placeholder="Ex: Proposta BMW Group">
+        </div>
+
+        <div class="f" style="margin-bottom:16px">
+          <span>Slug (URL) *</span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input name="pres_slug" id="presSlugInput" maxlength="80" required placeholder="proposta-bmw-2026" style="flex:1;font-family:var(--mono,monospace);font-size:13px">
+          </div>
+          <small style="color:var(--fg3,rgba(255,255,255,.4));margin-top:4px;display:block">intro.ojo-studio.com/<span id="presSlugPreview" style="color:var(--or)">...</span></small>
         </div>
 
         <div class="drawer-section" style="margin-bottom:8px">
@@ -1205,6 +1213,25 @@ const presMsg     = $('presMsg')
 const presDelete  = $('presDelete')
 const presSave    = $('presSave')
 const presDrawerTitle = $('presDrawerTitle')
+const presSlugInput   = $('presSlugInput')
+const presSlugPreview = $('presSlugPreview')
+
+// Slug auto-generation from name
+let presSlugManual = false
+$('presForm').elements['pres_name'].addEventListener('input', function() {
+  if (!presSlugManual) {
+    presSlugInput.value = slugify(this.value)
+    presSlugPreview.textContent = presSlugInput.value || '...'
+  }
+})
+presSlugInput.addEventListener('input', function() {
+  presSlugManual = true
+  presSlugPreview.textContent = this.value || '...'
+})
+presSlugInput.addEventListener('blur', function() {
+  this.value = slugify(this.value)
+  presSlugPreview.textContent = this.value || '...'
+})
 
 function fmtDate(iso) {
   if (!iso) return ''
@@ -1230,10 +1257,10 @@ function renderPresentations() {
         <p class="pres-card__name">${name}</p>
         <p class="pres-card__meta">${isMatriz ? 'Apresentação base' : 'Atualizada ' + dateStr}</p>
         <div class="pres-card__actions">
-          <a class="pc-btn pc-btn--or" href="https://intro.ojo-studio.com/${p.id}" target="_blank">Abrir</a>
+          <a class="pc-btn pc-btn--or" href="https://intro.ojo-studio.com/${p.slug || p.id}" target="_blank">Abrir</a>
           <button class="pc-btn" data-edit="${p.id}">Editar</button>
           ${!isMatriz ? `<button class="pc-btn" data-pdf="${p.id}">PDF</button>` : ''}
-          ${!isMatriz ? `<button class="pc-btn" data-copy="${p.id}">Copiar link</button>` : ''}
+          ${!isMatriz ? `<button class="pc-btn" data-copy="${p.slug || p.id}">Copiar link</button>` : ''}
           ${!isMatriz ? `<button class="pc-btn pc-btn--danger" data-del="${p.id}">Excluir</button>` : ''}
         </div>
       </div>`
@@ -1296,6 +1323,9 @@ function openPresDrawer(id) {
     if (!p) return
     presDrawerTitle.textContent = p.is_matriz ? 'Editar Matriz' : 'Editar apresentação'
     presForm.elements['pres_name'].value = p.name || ''
+    presForm.elements['pres_slug'].value = p.slug || ''
+    presSlugPreview.textContent = p.slug || '...'
+    presSlugManual = !!p.slug
     const st = p.slide_texts || {}
     presForm.elements['cover_client'].value   = st.cover?.client   || ''
     presForm.elements['cover_date'].value     = st.cover?.date     || ''
@@ -1307,6 +1337,8 @@ function openPresDrawer(id) {
   } else {
     presDrawerTitle.textContent = 'Nova apresentação'
     presDelete.style.display = 'none'
+    presSlugPreview.textContent = '...'
+    presSlugManual = false
   }
   show(presDrawer)
   document.body.style.overflow = 'hidden'
@@ -1372,8 +1404,10 @@ presForm.onsubmit = async e => {
       conversa: { invest: fd.get('conversa_invest').trim(), when: fd.get('conversa_when').trim(), contact: fd.get('conversa_contact').trim() },
       processo: { foot: fd.get('processo_foot').trim() }
     }
+    const pSlug = fd.get('pres_slug').trim()
     const payload = {
       name: fd.get('pres_name').trim() || 'Nova Apresentação',
+      slug: pSlug || null,
       slide_texts,
       updated_at: new Date().toISOString()
     }
