@@ -5,7 +5,7 @@ var I=function(n){return {img:n}};
 var legalPT='Este material é de propriedade exclusiva da OJO STUDIO® EXPERIÊNCIAS DIGITAIS LTDA e é estritamente confidencial. Qualquer reprodução, distribuição ou divulgação, total ou parcial, sem autorização expressa por escrito, é terminantemente proibida. O conteúdo apresentado é destinado exclusivamente ao destinatário e não deve ser compartilhado ou utilizado para qualquer outro fim. Todos os direitos reservados.';
 var legalEN='This material is the exclusive property of OJO STUDIO® EXPERIÊNCIAS DIGITAIS LTDA and is strictly confidential. Any reproduction, distribution, or disclosure, in whole or in part, without explicit written authorization, is strictly prohibited. The content presented is intended solely for the recipient and must not be shared or used for any other purpose. All rights reserved.';
 window.DECKS=window.DECKS||{};
-window.DECKS.ojo={name:'ojo',ver:4,title:'Apresentação comercial',slides:[
+window.DECKS.ojo={name:'ojo',ver:5,title:'Apresentação comercial',slides:[
  {id:'cover',label:'Capa',type:'cover',theme:'dark',section:'Abertura',kicker:'Apresentação comercial',title:['OJO','Studio'],prep:'PREPARADO PARA',client:'NOME DO CLIENTE',date:''},
  {id:'personalizacao',label:'Personalização',type:'client',theme:'dark',section:'Abertura',eyebrow:'Preparado especialmente para',client:'[NOME DO CLIENTE]',context:'[Contexto: o que a OJO enxerga sobre o momento da marca, o mercado em que atuam e o potencial desta conversa. Máximo de duas linhas.]'},
  {id:'custo',type:'triple',theme:'light',section:'O problema',eyebrow:'O problema',title:['Marca que ninguém','lembra *custa caro.*'],

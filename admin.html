@@ -71,6 +71,7 @@ img{display:block;max-width:100%}
 .side__site{font:500 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--fg2);transition:color .2s}
 .side__site:hover{color:var(--or)}
 .side__user{font:500 12px var(--sans);color:var(--fg2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side__build{font:500 10px var(--mono,monospace);color:var(--fg3,rgba(255,255,255,.25));margin-top:2px;user-select:all}
 .side__logout{font:500 12px var(--sans);letter-spacing:.08em;color:var(--fg2);text-align:left;padding:6px 0;transition:color .2s}
 .side__logout:hover{color:var(--or)}
 
@@ -327,6 +328,7 @@ img{display:block;max-width:100%}
     </nav>
     <div class="side__foot">
       <a href="index.html" target="_blank" rel="noopener" class="side__site">Ver site ↗</a>
+      <p class="side__build">build 21a5500 · 30/11 14:11</p>
       <p class="side__user" id="userEmail"></p>
       <button class="side__logout" id="logoutBtn">Sair</button>
     </div>
