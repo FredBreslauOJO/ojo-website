@@ -328,7 +328,7 @@ img{display:block;max-width:100%}
     </nav>
     <div class="side__foot">
       <a href="index.html" target="_blank" rel="noopener" class="side__site">Ver site ↗</a>
-      <p class="side__build">build 21a5500 · 30/11 14:11</p>
+      <p class="side__build">build 1e2d0d4+ · 30/11 15:16</p>
       <p class="side__user" id="userEmail"></p>
       <button class="side__logout" id="logoutBtn">Sair</button>
     </div>
@@ -1230,9 +1230,10 @@ function renderPresentations() {
         <p class="pres-card__name">${name}</p>
         <p class="pres-card__meta">${isMatriz ? 'Apresentação base' : 'Atualizada ' + dateStr}</p>
         <div class="pres-card__actions">
-          <a class="pc-btn pc-btn--or" href="intro/index.html?pid=${p.id}" target="_blank">Abrir</a>
+          <a class="pc-btn pc-btn--or" href="https://intro.ojo-studio.com/${p.id}" target="_blank">Abrir</a>
           <button class="pc-btn" data-edit="${p.id}">Editar</button>
           ${!isMatriz ? `<button class="pc-btn" data-pdf="${p.id}">PDF</button>` : ''}
+          ${!isMatriz ? `<button class="pc-btn" data-copy="${p.id}">Copiar link</button>` : ''}
           ${!isMatriz ? `<button class="pc-btn pc-btn--danger" data-del="${p.id}">Excluir</button>` : ''}
         </div>
       </div>`
@@ -1241,6 +1242,15 @@ function renderPresentations() {
 
   presGrid.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => {
     openPresDrawer(b.dataset.edit)
+  })
+  presGrid.querySelectorAll('[data-copy]').forEach(b => {
+    b.onclick = () => {
+      const url = `https://intro.ojo-studio.com/${b.dataset.copy}`
+      navigator.clipboard.writeText(url).then(() => {
+        const orig = b.textContent; b.textContent = 'Copiado!'; b.disabled = true
+        setTimeout(() => { b.textContent = orig; b.disabled = false }, 2000)
+      }).catch(() => prompt('Copie o link:', url))
+    }
   })
   presGrid.querySelectorAll('[data-pdf]').forEach(b => b.onclick = () => {
     window.open(`intro/index.html?pid=${b.dataset.pdf}&print=1`, '_blank')
