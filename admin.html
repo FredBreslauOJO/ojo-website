@@ -1228,7 +1228,7 @@ function renderPresentations() {
         <p class="pres-card__name">${name}</p>
         <p class="pres-card__meta">${isMatriz ? 'Apresentação base' : 'Atualizada ' + dateStr}</p>
         <div class="pres-card__actions">
-          <button class="pc-btn pc-btn--or" data-open="${p.id}">Abrir</button>
+          <a class="pc-btn pc-btn--or" href="intro/index.html?pid=${p.id}" target="_blank">Abrir</a>
           <button class="pc-btn" data-edit="${p.id}">Editar</button>
           ${!isMatriz ? `<button class="pc-btn" data-pdf="${p.id}">PDF</button>` : ''}
           ${!isMatriz ? `<button class="pc-btn pc-btn--danger" data-del="${p.id}">Excluir</button>` : ''}
@@ -1237,9 +1237,6 @@ function renderPresentations() {
     presGrid.appendChild(card)
   })
 
-  presGrid.querySelectorAll('[data-open]').forEach(b => b.onclick = () => {
-    window.open(`intro/index.html?pid=${b.dataset.open}`, '_blank')
-  })
   presGrid.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => {
     openPresDrawer(b.dataset.edit)
   })
