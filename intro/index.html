@@ -34,13 +34,14 @@
   <div class="st-top"><span>OJO Studio</span><span>Apresentação comercial · Commercial presentation</span></div>
   <div class="st-main">
     <div id="startPlay" class="st-card" role="button" tabindex="0" aria-label="Play">
-      <img src="img/thumb.jpg" alt="">
-      <video muted loop playsinline preload="none" data-src="media/front-branding.mp4"></video>
+      <img src="img/thumb.webp" alt="">
+      <video muted loop playsinline preload="none" data-src="media/front-branding.webm"></video>
       <i class="st-shade"></i>
       <span class="st-play"><b></b><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
     </div>
-    <div class="st-opts"><button data-lang="pt"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>Assistir em Português (BR)</button><button data-lang="en"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>Watch in English</button></div>
+    <div class="st-opts"><button data-lang="pt"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>Assistir em Português (BR)</button><button data-lang="en"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>Watch in English</button><button id="startEdit" class="st-edit"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>Editar slides</button></div>
   </div>
+  <button class="st-fs" id="stFs" type="button" title="Tela cheia (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Tela cheia</span></button>
   <div class="st-foot">Enter para iniciar · <kbd>P</kbd> PT-BR · <kbd>E</kbd> EN · <kbd>L</kbd> troca o idioma durante a apresentação</div>
 </div>
 <div id="toast"></div>
@@ -48,6 +49,6 @@
 <script src="decks/layouts.js"></script>
 <script src="decks/ojo.js"></script>
 <script src="decks/demo.js"></script>
-<script src="js/presentation-loader.js"></script>
+<script src="js/engine.js"></script>
 </body>
 </html>
