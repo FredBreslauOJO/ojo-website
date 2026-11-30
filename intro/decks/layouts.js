@@ -150,5 +150,16 @@ L.closing=function(d){return bg('img/cover-bg.webp')+rings(560,-80,1300,.35)+'<d
  +rv('fade',.9,'<span class="eyebrow" style="letter-spacing:.3em;font-size:11px">'+esc(d.url)+'</span>','position:absolute;left:0;right:0;top:500px;text-align:center')
  +rv('fade',1.1,'<p class="legal">'+esc(d.pt)+'</p><p class="legal">'+esc(d.en)+'</p>','position:absolute;left:0;right:0;bottom:56px;display:flex;flex-direction:column;align-items:center')+'</div>'};
 
+L.client=function(d){return bg('img/cover-bg.webp')+rings(960,540,1400,.22)+'<div class="grain"></div><div class="pad">'
+ +rv('fade',.1,'<span class="eyebrow" style="letter-spacing:.28em">'+esc(d.eyebrow||'Preparado especialmente para')+'</span>','position:absolute;left:140px;top:200px')
+ +rv('fade',.35,title('h2',[d.client],.2,.0),'position:absolute;left:140px;top:280px;width:1140px')
+ +rv('fade',.75,'<p class="p" style="max-width:700px;color:rgba(243,239,232,.72)">'+tx(d.context)+'</p>','position:absolute;left:140px;top:530px')
+ +'</div>'};
+
+L.question=function(d){return rings(1700,180,1600,.13)+'<div class="grain"></div><div class="pad">'
+ +rv('fade',.1,'<span class="eyebrow" style="letter-spacing:.28em">'+esc(d.eyebrow||'Para você')+'</span>','position:absolute;left:140px;top:200px')
+ +rv('fade',.4,'<p style="font:300 60px/1.18 var(--serif);position:absolute;left:140px;top:290px;right:220px;text-wrap:balance">'+tx(d.q)+'</p>','')
+ +'</div>'};
+
 window.LAYOUTS=L;window.LX={tx:tx};
 })();
