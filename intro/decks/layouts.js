@@ -18,8 +18,8 @@ var rings=function(x,y,s,o){s=Math.round(s*1.15);x=Math.round(x-(s-0)*.075);y=Ma
 var bg=function(src,dim){return '<div class="bg'+(dim?' dim':'')+'" data-par="24" style="background-image:url('+src+')"></div>'};
 var title=function(cls,arr,d0,st){return '<div class="'+cls+'">'+lines(arr,d0,st)+'</div>'};
 
-var UI={pt:{cover:'Apresentação comercial',prep:'PREPARADO PARA',yes:'FAZ SENTIDO SE',no:'NÃO FAZ SENTIDO SE',ch:'O desafio',did:'O que fizemos',res:'O resultado',client:'Nome do cliente'},
- en:{cover:'Commercial presentation',prep:'PREPARED FOR',yes:'MAKES SENSE IF',no:'DOES NOT MAKE SENSE IF',ch:'The challenge',did:'What we did',res:'The result',client:'Client name'}};
+var UI={pt:{cover:'Apresentação comercial',prep:'PREPARADO PARA',yes:'FAZ SENTIDO SE',no:'NÃO FAZ SENTIDO SE',ch:'O desafio',did:'A ideia',res:'A evidência',client:'Nome do cliente',pick:'Por onde sugerimos começar'},
+ en:{cover:'Commercial presentation',prep:'PREPARED FOR',yes:'MAKES SENSE IF',no:'DOES NOT MAKE SENSE IF',ch:'The challenge',did:'The idea',res:'The evidence',client:'Client name',pick:'Where we suggest starting'}};
 var U=function(){return UI[window.LANG||'pt']};
 var L={};
 
@@ -28,6 +28,7 @@ L.cover=function(d){return bg('img/cover-bg.webp')
  +'<div class="grain"></div><div class="pad">'
  +rv('fade',.2,'<div class="eyebrow">'+esc(d.kicker||U().cover)+'</div>','position:absolute;left:140px;top:140px')
  +'<div style="position:absolute;left:140px;top:300px">'+title('h1',d.title||['OJO','Studio'],.25,.12)+'</div>'
+ +(d.moment?rv('',.6,'<p class="moment">'+tx(d.moment)+'</p>','position:absolute;left:140px;top:650px;width:1180px'):'')
  +'<div class="meta">'+rv('',.8,'<div class="mut" style="font:500 18px var(--sans);letter-spacing:.28em;margin-bottom:14px">'+esc(d.prep||U().prep)+'</div><div class="cname" contenteditable="true" spellcheck="false" data-key="client">'+esc(d.client||U().client)+'</div>')
  +rv('fade',.9,'<div class="date" contenteditable="true" spellcheck="false" data-key="date" title="Clique para editar a data">'+esc(d.date||'')+'</div>')+'</div></div>'};
 
@@ -136,14 +137,16 @@ L.process=function(d){var o='<div class="pad">'+rv('fade',0,esc(d.eyebrow||''),'
  d.items.forEach(function(it,i){var x=140+i*420;
   o+='<div class="dot rv fade" style="left:'+x+'px;top:460px;--d:'+(.7+i*.15)+'"></div>'
    +rv('',.75+i*.15,'<div class="num" style="margin-bottom:18px">0'+(i+1)+'</div><div class="h4" style="margin-bottom:18px">'+esc(it.t)+'</div><p class="p" style="font-size:22px;line-height:1.45;margin-bottom:18px">'+tx(it.d)+'</p><p style="font:600 22px/1.4 var(--sans);color:var(--or)">'+tx(it.o)+'</p>',pos(x,520,370))});
- return o+rv('fade',1.4,'<span class="mut" style="font-size:22px">'+tx(d.foot)+'</span>','position:absolute;left:140px;bottom:90px')+'</div>'};
+ return o+(d.foot?rv('fade',1.4,'<span class="mut" style="font-size:22px">'+tx(d.foot)+'</span>','position:absolute;left:140px;bottom:90px'):'')+'</div>'};
 
-L.cta=function(d){return bg('img/nebula.webp',1)+'<div class="grain"></div><div class="pad">'
+L.cta=function(d){var f=String(d.focus||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
+ var ex=[d.when,d.invest].filter(function(x){return x&&String(x).trim()});
+ return bg('img/nebula.webp',1)+'<div class="grain"></div><div class="pad">'
  +'<div style="position:absolute;left:140px;top:130px">'+title('h1',d.title,.1,.12).replace('h1','h2')+'</div>'
- +rv('',.4,'<p class="p lg">'+tx(d.sub)+'</p>','position:absolute;left:140px;top:360px')
- +d.items.map(function(it,i){return rv('rowline',.6+i*.14,'<div class="h4" style="margin-bottom:12px">'+esc(it.t)+'</div><p class="p" style="font-size:22px;margin-bottom:14px">'+tx(it.d)+'</p><p style="font:600 18px var(--sans);color:var(--or)">'+tx(it.o)+'</p>',pos(140+i*580,500,500))}).join('')
- +rv('',1.1,'<p class="p" style="font-size:22px;color:var(--paper)">'+tx(d.when)+'</p><p class="p" style="font-size:22px;color:var(--paper);margin-top:6px">'+tx(d.invest)+'</p>','position:absolute;left:140px;top:850px;width:1500px')
- +rv('fade',1.3,'<span class="eyebrow" style="letter-spacing:.2em">'+esc(d.contact)+'</span>','position:absolute;left:140px;bottom:70px')+'</div>'};
+ +(d.sub?rv('',.4,'<p class="p lg">'+tx(d.sub)+'</p>','position:absolute;left:140px;top:380px'):'')
+ +d.items.map(function(it,i){var on=f&&it.k===f;return rv('rowline'+(f?(on?' focus':' dimc'):''),.6+i*.14,(on?'<div class="pick">'+esc(U().pick)+'</div>':'')+'<div class="h4" style="margin-bottom:16px">'+esc(it.t)+'</div><p class="p" style="font-size:24px;line-height:1.45">'+tx(it.d)+'</p>'+(it.o?'<p style="font:600 18px var(--sans);color:var(--or);margin-top:14px">'+tx(it.o)+'</p>':''),pos(140+i*580,520,500))}).join('')
+ +(ex.length?rv('',1.1,ex.map(function(x){return '<p class="p" style="font-size:24px;color:var(--paper);margin-top:6px">'+tx(x)+'</p>'}).join(''),'position:absolute;left:140px;top:880px;width:1500px'):'')
+ +'</div>'};
 
 L.closing=function(d){return bg('img/cover-bg.webp')+rings(560,-80,1300,.35)+'<div class="grain"></div><div class="pad">'
  +'<img class="rv sc" style="--d:.2;position:absolute;left:838px;top:370px;width:245px" src="img/logo-ojo.webp" alt="OJO">'
@@ -160,6 +163,23 @@ L.question=function(d){return rings(1700,180,1600,.13)+'<div class="grain"></div
  +rv('fade',.1,'<span class="eyebrow" style="letter-spacing:.28em">'+esc(d.eyebrow||'Para você')+'</span>','position:absolute;left:140px;top:200px')
  +rv('fade',.4,'<p style="font:300 60px/1.18 var(--serif);position:absolute;left:140px;top:290px;right:220px;text-wrap:balance">'+tx(d.q)+'</p>','')
  +'</div>'};
+
+// O que a OJO faz: frase + 4 formatos com legenda curta
+L.does=function(d){var o='<div class="pad">'+rv('fade',0,esc(d.eyebrow||''),'position:absolute;left:140px;top:110px','div').replace('class="rv fade"','class="rv fade eyebrow"')
+ +'<div style="position:absolute;left:140px;top:168px;width:1640px">'+title('h3',d.title,.1,.08)+'</div>';
+ d.items.forEach(function(it,i){var w=387,x=140+i*(w+30);
+  o+=media(it.media,x,430,w,340,.35+i*.12,'mask',null)
+   +rv('',.75+i*.12,'<div class="h4" style="margin-bottom:12px">'+esc(it.t)+'</div><p class="p" style="font-size:22px;line-height:1.45">'+tx(it.d)+'</p>',pos(x,805,w));});
+ return o+'</div>'};
+
+// palavras com campo preenchível ao vivo (Público · Momento · Reação / Ação · Responsável · Data)
+L.words=function(d){var big=!!d.big;
+ var o=(d.contact?bg('img/nebula.webp',1)+'<div class="grain"></div>':rings(1420,-200,980,.28))+'<div class="pad">'
+ +'<div style="position:absolute;left:140px;top:'+(big?170:150)+'px;width:1500px">'+title(big?'h3':'h2',d.title,.1,.1)+'</div>';
+ d.items.forEach(function(it,i){var x=140+i*580;
+  o+=rv('rowline',.5+i*.14,'<div class="'+(big?'h2':'h3')+'" style="margin-bottom:'+(big?40:30)+'px">'+esc(it.t)+'</div><div class="fill" contenteditable="true" spellcheck="false" data-k="'+esc(it.k)+'" data-ph="'+esc(it.ph||'')+'">'+esc(d[it.k]||'')+'</div>',pos(x,big?440:500,500))});
+ if(d.contact)o+=rv('fade',1.2,'<span class="eyebrow" style="letter-spacing:.2em">'+esc(d.contact)+'</span>','position:absolute;left:140px;bottom:70px');
+ return o+'</div>'};
 
 window.LAYOUTS=L;window.LX={tx:tx};
 })();

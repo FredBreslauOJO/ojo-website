@@ -193,3 +193,12 @@ kbd{background:#26262a;border:1px solid #3a3a3f;border-radius:5px;padding:2px 9p
 .st-fs{position:absolute;right:40px;bottom:24px;display:inline-flex;align-items:center;gap:9px;background:none;border:0;color:rgba(243,239,232,.5);font:500 12px var(--sans);letter-spacing:.12em;cursor:pointer;padding:8px;transition:color .3s}
 .st-fs svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8}
 .st-fs:hover{color:var(--or)}
+
+/* roteiro comercial: linha da capa, campos ao vivo, destaque de entrada */
+.moment{font:400 var(--f-md)/1.22 var(--serif);color:rgba(243,239,232,.88);text-wrap:balance}
+.fill{font:400 var(--t-lead)/1.4 var(--sans);color:var(--paper);min-height:1.4em;padding-bottom:10px;border-bottom:2px solid rgba(243,239,232,.22);outline:none;cursor:text;transition:border-color .3s;word-break:break-word}
+.fill:hover,.fill:focus{border-color:var(--or)}
+.fill:empty:focus::before{content:attr(data-ph);color:var(--mut)}
+.slide.in .rv.dimc{opacity:.38}
+.rowline.focus{border-top-color:var(--or)!important}
+.pick{font:600 var(--t-cap)/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--or);margin-bottom:18px}

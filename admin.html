@@ -542,7 +542,8 @@ img{display:block;max-width:100%}
         </div>
 
         <div class="drawer-section" style="margin-bottom:8px">
-          <p class="top__eyebrow" style="margin-bottom:12px">Slide de abertura</p>
+          <p class="top__eyebrow" style="margin-bottom:6px">1 · Capa</p>
+          <small style="color:var(--fg3,rgba(255,255,255,.4));display:block;margin-bottom:12px">Momento da marca: uma linha sobre um momento concreto. Fica oculta se estiver vazia.</small>
           <div class="grid2" style="margin-bottom:16px">
             <div class="f">
               <span>Cliente</span>
@@ -553,31 +554,81 @@ img{display:block;max-width:100%}
               <input name="cover_date" maxlength="20" placeholder="26 · 11 · 26">
             </div>
           </div>
+          <div class="f" style="margin-bottom:16px">
+              <span>Momento da marca</span>
+              <input name="cover_moment" maxlength="160" placeholder="Como fazer da feira X um momento que o público lembre?">
+          </div>
         </div>
 
         <div class="drawer-section" style="margin-bottom:8px">
-          <p class="top__eyebrow" style="margin-bottom:12px">Slide de proposta</p>
+          <p class="top__eyebrow" style="margin-bottom:6px">4 · Público · Momento · Reação</p>
+          <small style="color:var(--fg3,rgba(255,255,255,.4));display:block;margin-bottom:12px">Opcional. Também dá para preencher ao vivo, clicando na linha do slide.</small>
+          <div class="grid2" style="margin-bottom:16px">
+            <div class="f">
+              <span>Público</span>
+              <input name="pmr_publico" maxlength="120" placeholder="Compradores de feira">
+            </div>
+            <div class="f">
+              <span>Momento</span>
+              <input name="pmr_momento" maxlength="120" placeholder="Feira X, em março">
+            </div>
+          </div>
           <div class="f" style="margin-bottom:16px">
-            <span>Investimento</span>
-            <input name="conversa_invest" maxlength="120" placeholder="R$ 80.000">
+              <span>Reação esperada</span>
+              <input name="pmr_reacao" maxlength="160" placeholder="Parem no estande e peçam uma demonstração">
+          </div>
+        </div>
+
+        <div class="drawer-section" style="margin-bottom:8px">
+          <p class="top__eyebrow" style="margin-bottom:6px">7 · Como dá para começar</p>
+          <small style="color:var(--fg3,rgba(255,255,255,.4));display:block;margin-bottom:12px">A entrada em destaque aparece com a indicação “Por onde sugerimos começar”. Investimento e “Faz sentido quando” só aparecem se preenchidos.</small>
+          <div class="f" style="margin-bottom:16px">
+              <span>Entrada em destaque</span>
+              <select name="conversa_focus"><option value="">Nenhuma</option><option value="diagnostico">Diagnóstico</option><option value="projeto">Projeto</option><option value="parceria">Parceria</option></select>
           </div>
           <div class="grid2" style="margin-bottom:16px">
             <div class="f">
-              <span>Quando</span>
-              <input name="conversa_when" maxlength="80" placeholder="Jan 2026">
+              <span>Investimento (opcional)</span>
+              <input name="conversa_invest" maxlength="120" placeholder="Investimento: R$ 80.000">
             </div>
             <div class="f">
-              <span>Contato</span>
-              <input name="conversa_contact" maxlength="120" placeholder="fred@ojo-studio.com">
+              <span>Faz sentido quando (opcional)</span>
+              <input name="conversa_when" maxlength="200" placeholder="Faz sentido quando: ...">
             </div>
           </div>
         </div>
 
         <div class="drawer-section" style="margin-bottom:8px">
-          <p class="top__eyebrow" style="margin-bottom:12px">Slide de processo</p>
+          <p class="top__eyebrow" style="margin-bottom:6px">8 · Próximo passo</p>
+          <small style="color:var(--fg3,rgba(255,255,255,.4));display:block;margin-bottom:12px">Opcional. Também dá para preencher ao vivo, clicando na linha do slide.</small>
+          <div class="grid2" style="margin-bottom:16px">
+            <div class="f">
+              <span>Ação</span>
+              <input name="proximo_acao" maxlength="120" placeholder="Workshop de diagnóstico">
+            </div>
+            <div class="f">
+              <span>Responsável</span>
+              <input name="proximo_resp" maxlength="80" placeholder="Fred e Ana">
+            </div>
+          </div>
+          <div class="grid2" style="margin-bottom:16px">
+            <div class="f">
+              <span>Data</span>
+              <input name="proximo_data" maxlength="40" placeholder="12 · 12">
+            </div>
+            <div class="f">
+              <span>Contato</span>
+              <input name="proximo_contact" maxlength="120" placeholder="fred@ojo-studio.com   |   ojo-studio.com">
+            </div>
+          </div>
+        </div>
+
+        <div class="drawer-section" style="margin-bottom:8px">
+          <p class="top__eyebrow" style="margin-bottom:6px">Apoio · Processo</p>
+          <small style="color:var(--fg3,rgba(255,255,255,.4));display:block;margin-bottom:12px">Rodapé do slide de processo (oculto por padrão).</small>
           <div class="f" style="margin-bottom:16px">
-            <span>Rodapé / prazos</span>
-            <input name="processo_foot" maxlength="200" placeholder="4 semanas no total">
+              <span>Rodapé / prazos</span>
+              <input name="processo_foot" maxlength="200" placeholder="4 semanas no total">
           </div>
         </div>
 
@@ -1209,6 +1260,8 @@ const presGrid    = $('presGrid')
 const presEmpty   = $('presEmpty')
 const presDrawer  = $('presDrawer')
 const presForm    = $('presForm')
+const PRES_FIELDS = [['cover','client'],['cover','date'],['cover','moment'],['pmr','publico'],['pmr','momento'],['pmr','reacao'],['conversa','focus'],['conversa','invest'],['conversa','when'],['proximo','acao'],['proximo','resp'],['proximo','data'],['proximo','contact'],['processo','foot']]
+function presFill(st) { PRES_FIELDS.forEach(([s, k]) => { const el = presForm.elements[s + '_' + k]; if (el) el.value = (st[s] && st[s][k]) || '' }) }
 const presMsg     = $('presMsg')
 const presDelete  = $('presDelete')
 const presSave    = $('presSave')
@@ -1327,12 +1380,7 @@ function openPresDrawer(id) {
     presSlugPreview.textContent = p.slug || '...'
     presSlugManual = !!p.slug
     const st = p.slide_texts || {}
-    presForm.elements['cover_client'].value   = st.cover?.client   || ''
-    presForm.elements['cover_date'].value     = st.cover?.date     || ''
-    presForm.elements['conversa_invest'].value  = st.conversa?.invest  || ''
-    presForm.elements['conversa_when'].value    = st.conversa?.when    || ''
-    presForm.elements['conversa_contact'].value = st.conversa?.contact || ''
-    presForm.elements['processo_foot'].value  = st.processo?.foot  || ''
+    presFill(st)
     presDelete.style.display = p.is_matriz ? 'none' : ''
   } else {
     presDrawerTitle.textContent = 'Nova apresentação'
@@ -1361,12 +1409,7 @@ $('btnNewPres').onclick = async () => {
   presMsg.textContent = ''
   presForm.reset()
   presDrawerTitle.textContent = 'Nova apresentação'
-  presForm.elements['cover_client'].value   = baseTexts.cover?.client   || ''
-  presForm.elements['cover_date'].value     = baseTexts.cover?.date     || ''
-  presForm.elements['conversa_invest'].value  = baseTexts.conversa?.invest  || ''
-  presForm.elements['conversa_when'].value    = baseTexts.conversa?.when    || ''
-  presForm.elements['conversa_contact'].value = baseTexts.conversa?.contact || ''
-  presForm.elements['processo_foot'].value  = baseTexts.processo?.foot  || ''
+  presFill(baseTexts)
   presDelete.style.display = 'none'
   show(presDrawer)
   document.body.style.overflow = 'hidden'
@@ -1399,11 +1442,11 @@ presForm.onsubmit = async e => {
   presMsg.textContent = ''
   try {
     const fd = new FormData(presForm)
-    const slide_texts = {
-      cover:    { client: fd.get('cover_client').trim(),   date: fd.get('cover_date').trim() },
-      conversa: { invest: fd.get('conversa_invest').trim(), when: fd.get('conversa_when').trim(), contact: fd.get('conversa_contact').trim() },
-      processo: { foot: fd.get('processo_foot').trim() }
-    }
+    // preserva o estado salvo pela apresentação (_state: ordem, slides ocultos, edições)
+    let prev = editingPresId ? ((presentations.find(x => x.id == editingPresId) || {}).slide_texts || {}) : {}
+    if (editingPresId) { try { const fresh = await sb.select('presentations', { columns: 'slide_texts', eq: { id: editingPresId }, limit: 1 }); if (fresh && fresh[0] && fresh[0].slide_texts) prev = fresh[0].slide_texts } catch (_) {} }
+    const slide_texts = JSON.parse(JSON.stringify(prev))
+    PRES_FIELDS.forEach(([sid, k]) => { slide_texts[sid] = slide_texts[sid] || {}; slide_texts[sid][k] = String(fd.get(sid + '_' + k) || '').trim() })
     const pSlug = fd.get('pres_slug').trim()
     const payload = {
       name: fd.get('pres_name').trim() || 'Nova Apresentação',
