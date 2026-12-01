@@ -2,7 +2,7 @@
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var q=new URLSearchParams(location.search),deckName=q.get('deck')||'ojo',DECK=window.DECKS[deckName]||window.DECKS.ojo;
 var SB_URL='https://znlglyeaceenywgkfhid.supabase.co',SB_KEY='sb_publishable_QO1RQqlZpVjriLlLzl55iA_jbFO5XSN',pid=q.get('pid');
-var KEY='pres.'+DECK.name+'.';
+var KEY='pres.'+DECK.name+'.'+(pid||'')+'.'
 var store={get:function(k,d){try{var v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}};
 var stage=$('#stage'),host=$('#slides'),ring=$('#ring');
 var all=DECK.slides.slice(),byId={};all.forEach(function(s){byId[s.id]=s});
