@@ -783,6 +783,10 @@ class SupaClient {
     })
     if (!r.ok) { const d = await r.json(); throw new Error(d.message || d.details || 'Erro ao salvar') }
     const data = await r.json()
+    // Quando o RLS bloqueia um UPDATE, o Supabase não dá erro: só atualiza zero linhas.
+    if (Array.isArray(data) && data.length === 0) {
+      throw new Error('O Supabase não gravou a alteração (sem permissão de edição nesta tabela).')
+    }
     return Array.isArray(data) ? data[0] : data
   }
 
