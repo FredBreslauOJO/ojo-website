@@ -1,0 +1,100 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #0b0e14;
+  color: #e6edf3;
+  font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+  overflow: hidden;
+}
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100vh;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: #111620;
+  border-bottom: 1px solid #232b3a;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.topbar h1 { font-size: 16px; margin: 0; }
+.topbar p { font-size: 12px; margin: 2px 0 0; color: #9be9a8; }
+.controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+button, select {
+  background: #212836;
+  color: #e6edf3;
+  border: 1px solid #354056;
+  border-radius: 7px;
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+button#btnStart {
+  background: #b8ff57;
+  color: #101607;
+  border-color: #b8ff57;
+  font-weight: 700;
+}
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+.badge {
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: #19202c;
+  border: 1px solid #2e384d;
+}
+
+.viewport { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.viewport canvas { display: block; }
+
+.debug-panel {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 260px;
+  background: rgba(17, 22, 32, 0.92);
+  border: 1px solid #2e384d;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 12px;
+  backdrop-filter: blur(8px);
+  z-index: 10;
+}
+.debug-panel.hidden { display: none; }
+.debug-panel h3 { margin: 0 0 10px; font-size: 13px; color: #b8ff57; }
+.debug-panel label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8px 0;
+  gap: 8px;
+}
+.debug-panel hr { border: 0; border-top: 1px solid #263042; margin: 10px 0; }
+.debug-panel button.full { width: 100%; margin-top: 8px; }
+
+.cam-preview {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 260px;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #39465e;
+  background: #000;
+  z-index: 10;
+}
+.cam-preview video,
+.cam-preview canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* Espelha como um espelho real */
+}

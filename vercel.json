@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!assets/|core/|css/|design-system/|experience/|experiences/|i18n/|pages/|ui/|intro/|.*\\..*).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

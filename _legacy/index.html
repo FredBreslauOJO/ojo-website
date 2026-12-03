@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hand & Arm Mocap 3D - C4D Rig</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>Mocap 3D · Rig Cinema 4D</h1>
+        <p id="status">Carregando modelo GLB...</p>
+      </div>
+      <div class="controls">
+        <span class="badge" id="fps">0 FPS</span>
+        <select id="cameraSelect" style="display:none"></select>
+        <button id="btnStart">Ativar Câmera</button>
+        <button id="btnCalibrate" class="secondary" disabled>Calibrar Neutro (Espaço)</button>
+        <button id="btnFist" class="secondary" disabled>Testar Punho</button>
+        <button id="btnDebug" class="secondary">Ajustes de Eixo</button>
+      </div>
+    </header>
+
+    <main class="viewport" id="viewport">
+      <!-- Painel de Ajuste Fino para Calibrar Eixos em Tempo Real -->
+      <aside class="debug-panel" id="debugPanel">
+        <h3>Calibração do Rig</h3>
+        <label>
+          <span>Esqueleto 3D (Helper)</span>
+          <input type="checkbox" id="chkSkeleton" />
+        </label>
+        <hr />
+        <label>
+          <span>Eixo Flexão Dedos</span>
+          <select id="selFingerAxis">
+            <option value="y" selected>Eixo Y (C4D Padrão)</option>
+            <option value="x">Eixo X</option>
+            <option value="z">Eixo Z</option>
+          </select>
+        </label>
+        <label>
+          <span>Inverter Dedos</span>
+          <input type="checkbox" id="chkInvFingers" />
+        </label>
+        <hr />
+        <label>
+          <span>Inverter Giro Antebraço (Roll)</span>
+          <input type="checkbox" id="chkInvRoll" />
+        </label>
+        <label>
+          <span>Inverter Flexão Pulso</span>
+          <input type="checkbox" id="chkInvWristFlex" />
+        </label>
+        <label>
+          <span>Inverter Desvio Pulso</span>
+          <input type="checkbox" id="chkInvWristDev" />
+        </label>
+        <hr />
+        <label>
+          <span>Sensibilidade Profundidade (Z)</span>
+          <input type="range" id="rngDepth" min="0" max="25" step="1" value="12" />
+        </label>
+        <button id="btnResetView" class="secondary full">Centralizar Câmera 3D</button>
+      </aside>
+
+      <!-- Prévia da Webcam com Desenho do Esqueleto 2D -->
+      <div class="cam-preview" id="camBox" style="display:none">
+        <video id="webcam" playsinline muted autoplay></video>
+        <canvas id="overlay"></canvas>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#161513">
+<title>Calculadora do show | Head of Caesar</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #161513;
+    --panel: #201e1b;
+    --inset: #181715;
+    --line: #423c34;
+    --text: #f5f0e9;
+    --subtle: #bfb5a8;
+    --orange: #ff8c50;
+    --green: #a3dfa9;
+    --red: #ffaaa5;
+    font-family: system-ui, sans-serif;
+    font-synthesis: none;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); }
+  main { width: min(1120px, 100% - 40px); margin: 0 auto; padding: 48px 0 36px; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.9rem); line-height: .98; letter-spacing: -.065em; }
+  h2 { font-size: 1.12rem; letter-spacing: -.02em; }
+  .event { color: var(--subtle); margin-top: 13px; font-size: .92rem; }
+  header { display: flex; align-items: end; justify-content: space-between; gap: 20px; padding-bottom: 26px; border-bottom: 2px solid var(--orange); }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+  .button { border: 1px solid var(--line); background: var(--inset); border-radius: 7px; padding: 9px 13px; font-size: .84rem; line-height: 1.25; font-weight: 680; }
+  .button:hover { border-color: var(--orange); }
+  .button.primary { background: var(--orange); color: #24130a; border-color: transparent; }
+  .button.primary:hover { background: #ffa777; }
+  .actions { flex-shrink: 0; }
+  .share-status { color: var(--subtle); font-size: .8rem; margin-top: 9px; }
+  .share-status:empty { display: none; }
+  .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 20px 0; }
+  .metric { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 15px 18px; min-width: 0; }
+  .metric span { display: block; color: var(--subtle); font-size: .83rem; }
+  .metric strong { display: block; margin-top: 6px; font-size: clamp(1.25rem, 2.45vw, 2.15rem); line-height: 1.13; letter-spacing: -.045em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .metric.first { border-color: #855337; }
+  .metric strong[data-state=profit] { color: var(--green); }
+  .metric strong[data-state=loss], .warning { color: var(--red); }
+  .metric small { display: block; margin-top: 7px; color: var(--subtle); font-size: .76rem; }
+  .columns { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(285px, 1fr); gap: 14px; align-items: start; }
+  .stack { display: grid; gap: 14px; min-width: 0; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 17px 18px; min-width: 0; }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  label span { display: block; color: var(--subtle); font-size: .77rem; margin-bottom: 5px; }
+  input:not([type=range]) { width: 100%; min-width: 0; border: 1px solid var(--line); background: var(--inset); padding: 8px 9px; border-radius: 6px; line-height: 1.25; }
+  input::placeholder { color: #9e958a; }
+  .money-input { font-variant-numeric: tabular-nums; }
+  details { margin-top: 12px; font-size: .83rem; }
+  summary { color: var(--subtle); cursor: pointer; width: fit-content; }
+  details .pair { margin-top: 10px; }
+  .expense, .band { display: grid; gap: 8px; align-items: center; }
+  .expense { grid-template-columns: minmax(0, 1fr) minmax(72px, 120px) 30px; }
+  .expense + .expense { margin-top: 7px; }
+  .remove { display: grid; place-items: center; border: 1px solid transparent; background: transparent; border-radius: 5px; width: 30px; height: 32px; color: var(--subtle); font-size: 1.25rem; }
+  .remove:hover { color: var(--red); border-color: var(--line); }
+  .band { grid-template-columns: minmax(0, 1fr) 78px 30px; padding: 9px 0; border-top: 1px solid var(--line); }
+  .band input[type=range] { accent-color: var(--orange); padding: 0; margin: 0; min-width: 0; width: 100%; cursor: pointer; }
+  .band output { grid-column: 2 / 4; text-align: right; font-size: .85rem; font-weight: 680; font-variant-numeric: tabular-nums; }
+  .rate-field { position: relative; }
+  .rate-field input { padding-right: 23px; }
+  .rate-field span { position: absolute; right: 8px; top: 9px; font-size: .82rem; color: var(--subtle); pointer-events: none; }
+  .share-line { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); margin-top: 4px; padding-top: 10px; font-size: .85rem; }
+  .hint, .empty { color: var(--subtle); font-size: .83rem; line-height: 1.45; }
+  .warning { font-size: .84rem; margin-top: 8px; }
+  dl { margin: 11px 0 0; }
+  dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0; color: var(--subtle); font-size: .86rem; }
+  dt { flex: 1; }
+  dd { margin: 0; color: var(--text); text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  dl .net { margin-top: 3px; border-top: 1px solid var(--line); padding-top: 11px; font-weight: 720; }
+  footer { margin-top: 14px; color: var(--subtle); font-size: .78rem; }
+  dialog { width: min(470px, 100% - 32px); border: 1px solid var(--line); border-radius: 10px; padding: 20px; background: var(--panel); color: var(--text); }
+  dialog::backdrop { background: #0009; }
+  dialog input { margin: 12px 0; }
+  [hidden] { display: none !important; }
+  @media (max-width: 760px) {
+    main { padding-top: 26px; }
+    .columns { grid-template-columns: 1fr; }
+    .metric { padding: 12px; }
+  }
+  @media (max-width: 490px) {
+    main { width: calc(100% - 24px); }
+    header { align-items: start; gap: 12px; }
+    .metrics { grid-template-columns: 1fr 1fr; gap: 7px; margin: 13px 0; }
+    .metric.first { grid-column: 1 / -1; }
+    .metric small { font-size: .72rem; }
+    .panel { padding: 13px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Head of Caesar</h1>
+      <p class="event">06/12/2026 · Johnny’s Roadhouse</p>
+    </div>
+    <div class="actions">
+      <button class="button" id="share" type="button" hidden>Copiar cenário</button>
+    </div>
+  </header>
+  <p class="share-status" id="status" role="status"></p>
+  <section class="metrics" aria-label="Resultados da simulação">
+    <div class="metric first"><span>Lucro / prejuízo</span><strong id="profit"></strong><small id="margin"></small></div>
+    <div class="metric"><span>Ingressos para empatar</span><strong id="break-even"></strong><small id="break-note"></small></div>
+    <div class="metric"><span>Receita bruta total</span><strong id="revenue"></strong><small id="ticket-gross"></small></div>
+  </section>
+  <div class="columns">
+    <div class="stack">
+      <section class="panel" aria-labelledby="ticket-title">
+        <div class="panel-head"><h2 id="ticket-title">Ingressos</h2></div>
+        <div class="pair">
+          <label><span>Preço base (R$)</span><input class="money-input" id="price" inputmode="decimal" autocomplete="off"></label>
+          <label><span>Quantidade de pagantes</span><input id="quantity" inputmode="numeric" autocomplete="off"></label>
+        </div>
+        <details id="adjustments">
+          <summary>Taxa de venda e outras receitas</summary>
+          <div class="pair">
+            <label><span>Taxa sobre a bilheteria (%)</span><input id="fee" inputmode="decimal" autocomplete="off"></label>
+            <label><span>Outras receitas (R$)</span><input class="money-input" id="other" inputmode="decimal" autocomplete="off"></label>
+          </div>
+        </details>
+      </section>
+      <section class="panel" aria-labelledby="cost-title">
+        <div class="panel-head"><h2 id="cost-title">Custos fixos</h2><button class="button primary" id="add-expense" type="button">+ Despesa</button></div>
+        <div id="expenses"></div>
+        <p class="empty" id="no-expenses">Adicione som, estrutura, divulgação ou outro gasto.</p>
+      </section>
+      <section class="panel" aria-labelledby="band-title">
+        <div class="panel-head"><h2 id="band-title">Cachês das bandas</h2><button class="button primary" id="add-band" type="button">+ Banda</button></div>
+        <div id="bands"></div>
+        <p class="empty" id="no-bands">Adicione uma banda para definir seu percentual.</p>
+        <div class="share-line"><span>Percentual total dos cachês</span><strong id="rate-total"></strong></div>
+        <p class="warning" id="rate-warning" hidden>O total passa de 100%. Ajuste os percentuais para o rateio caber no saldo.</p>
+      </section>
+    </div>
+    <section class="panel" aria-labelledby="summary-title">
+      <h2 id="summary-title">Resumo do cálculo</h2>
+      <dl>
+        <div><dt>Bilheteria bruta</dt><dd id="summary-tickets"></dd></div>
+        <div><dt>Outras receitas</dt><dd id="summary-other"></dd></div>
+        <div><dt>Taxas dos ingressos</dt><dd id="summary-fee"></dd></div>
+        <div><dt>Custos fixos</dt><dd id="summary-expenses"></dd></div>
+        <div class="net"><dt>Líquido antes dos cachês</dt><dd id="summary-net"></dd></div>
+        <div><dt>Cachês das bandas</dt><dd id="summary-bands"></dd></div>
+      </dl>
+      <p class="hint">Cada cachê incide sobre o saldo depois das taxas e dos custos fixos. Se o saldo for zero ou negativo, os cachês ficam em R$ 0.</p>
+    </section>
+  </div>
+  <footer id="storage-status">Os valores são salvos neste navegador.</footer>
+</main>
+<dialog id="share-dialog">
+  <form method="dialog">
+    <h2>Link do cenário</h2>
+    <p class="hint">Copie este link para compartilhar os valores atuais.</p>
+    <input id="share-link" readonly aria-label="Link do cenário">
+    <button class="button" type="submit">Fechar</button>
+  </form>
+</dialog>
+<template id="expense-template">
+  <div class="expense">
+    <input type="text" maxlength="80" aria-label="Descrição da despesa" placeholder="Descrição da despesa">
+    <input class="money-input" inputmode="decimal" aria-label="Valor da despesa em reais" placeholder="R$ 0,00">
+    <button class="remove" type="button" aria-label="Remover despesa" title="Remover despesa">×</button>
+  </div>
+</template>
+<template id="band-template">
+  <div class="band">
+    <input type="text" maxlength="80" aria-label="Nome da banda" placeholder="Nome da banda">
+    <div class="rate-field"><input inputmode="decimal" aria-label="Percentual do líquido"><span aria-hidden="true">%</span></div>
+    <button class="remove" type="button" aria-label="Remover banda" title="Remover banda">×</button>
+    <input type="range" min="0" max="100" step="0.01" aria-label="Ajustar percentual da banda">
+    <output aria-label="Cachê da banda"></output>
+  </div>
+</template>
+<script>
+  "use strict";
+
+  const storageKey = "hoc-show-2026-12-06-v1";
+  const online = /^https?:$/.test(location.protocol);
+  const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+  const integer = new Intl.NumberFormat("pt-BR");
+  const decimal = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2, useGrouping: false });
+  const moneyInput = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false });
+  const percentage = new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 2 });
+  const money = cents => brl.format(cents / 100);
+  const $ = id => document.getElementById(id);
+  const display = (id, value) => { $(id).textContent = value; };
+  const defaultState = () => ({ price: 1500, quantity: 0, fee: 0, other: 0, expenses: [], bands: [] });
+
+  function bound(value, max) {
+    return Number.isFinite(value) ? Math.min(max, Math.max(0, Math.round(value))) : 0;
+  }
+
+  function normalize(raw) {
+    if (!raw || typeof raw !== "object") return defaultState();
+    const rows = (list, field, max) => Array.isArray(list) ? list.slice(0, 200).map(row => ({
+      name: typeof row?.name === "string" ? row.name.slice(0, 80) : "",
+      [field]: bound(row?.[field], max)
+    })) : [];
+    return {
+      price: bound(raw.price ?? 1500, 10000000),
+      quantity: bound(raw.quantity, 1000000),
+      fee: bound(raw.fee, 10000),
+      other: bound(raw.other, 1000000000),
+      expenses: rows(raw.expenses, "amount", 1000000000),
+      bands: rows(raw.bands, "rate", 10000)
+    };
+  }
+
+  function readScenario() {
+    const hash = location.hash;
+    if (hash.startsWith("#cenario=")) {
+      try {
+        const snapshot = JSON.parse(decodeURIComponent(hash.slice(9)));
+        if (snapshot.version !== 1) throw new Error("Versão desconhecida");
+        return normalize(snapshot.data);
+      } catch {
+        display("status", "O link do cenário está incompleto ou inválido.");
+      }
+    }
+    try {
+      return normalize(JSON.parse(localStorage.getItem(storageKey)));
+    } catch {
+      return defaultState();
+    }
+  }
+
+  function calculate(data) {
+    const ticketGross = data.price * data.quantity;
+    const fees = Math.round(ticketGross * (data.fee / 10000));
+    const revenue = ticketGross + data.other;
+    const expenses = data.expenses.reduce((sum, item) => sum + item.amount, 0);
+    const net = revenue - fees - expenses;
+    const pot = Math.max(0, net);
+    let rateTotal = 0;
+    let bandTotal = 0;
+    const payouts = data.bands.map(band => {
+      rateTotal += band.rate;
+      const cumulative = Math.round(pot * (rateTotal / 10000));
+      const payout = cumulative - bandTotal;
+      bandTotal = cumulative;
+      return payout;
+    });
+    const profit = net - bandTotal;
+
+    const gap = expenses - data.other;
+    let breakEven = null;
+    if (rateTotal <= 10000) {
+      if (gap <= 0) {
+        breakEven = 0;
+      } else if (data.price > 0 && data.fee < 10000) {
+        const netAt = count => {
+          const gross = count * data.price;
+          return gross - Math.round(gross * (data.fee / 10000));
+        };
+        let low = 0;
+        let high = Math.ceil((gap + 1) / (data.price * (1 - data.fee / 10000)));
+        while (low < high) {
+          const mid = Math.floor((low + high) / 2);
+          if (netAt(mid) >= gap) high = mid;
+          else low = mid + 1;
+        }
+        breakEven = low;
+      }
+    }
+    return { ticketGross, fees, revenue, expenses, net, rateTotal, bandTotal, payouts, profit, breakEven };
+  }
+
+  const data = readScenario();
+  const bandOutputs = new Map();
+
+  function save() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(data));
+    } catch {
+      display("storage-status", "O navegador bloqueou o salvamento local. Os valores ficam disponíveis enquanto esta página estiver aberta.");
+    }
+  }
+
+  function renderResults() {
+    const result = calculate(data);
+    display("profit", money(result.profit));
+    $("profit").dataset.state = result.profit < 0 ? "loss" : result.profit > 0 ? "profit" : "";
+    display("margin", result.revenue ? percentage.format(result.profit / result.revenue) + " de margem" : "Margem calculada com receita");
+    display("revenue", money(result.revenue));
+    display("ticket-gross", integer.format(data.quantity) + (data.quantity === 1 ? " ingresso pago" : " ingressos pagos"));
+
+    const invalidRate = result.rateTotal > 10000;
+    display("break-even", invalidRate ? "Revisar cachês" : result.breakEven === null ? "Inviável" : integer.format(result.breakEven));
+    const remaining = result.breakEven === null ? 0 : result.breakEven - data.quantity;
+    const note = invalidRate ? "O rateio passou de 100%."
+      : result.breakEven === null ? "A receita por ingresso precisa ser positiva."
+      : remaining <= 0 ? "Custos cobertos no cenário."
+      : remaining === 1 ? "Falta 1 ingresso para cobrir os custos."
+      : "Faltam " + integer.format(remaining) + " ingressos para cobrir os custos.";
+    display("break-note", note);
+
+    const figures = {
+      "summary-tickets": result.ticketGross, "summary-other": data.other, "summary-fee": result.fees,
+      "summary-expenses": result.expenses, "summary-net": result.net, "summary-bands": result.bandTotal
+    };
+    for (const [id, amount] of Object.entries(figures)) display(id, money(amount));
+    display("rate-total", percentage.format(result.rateTotal / 10000));
+    $("rate-warning").hidden = !invalidRate;
+    $("no-bands").hidden = data.bands.length > 0;
+    $("no-expenses").hidden = data.expenses.length > 0;
+    $("add-band").disabled = data.bands.length >= 200;
+    $("add-expense").disabled = data.expenses.length >= 200;
+    data.bands.forEach((band, index) => { bandOutputs.get(band).textContent = money(result.payouts[index]); });
+  }
+
+  function update() {
+    renderResults();
+    save();
+  }
+
+  function parseInput(text, scale, max) {
+    let clean = text.trim().replace(/[\sR$%]/g, "");
+    if (clean.includes(",")) clean = clean.replace(/\./g, "").replace(",", ".");
+    if (!/^\d*\.?\d*$/.test(clean)) return null;
+    return bound(Number(clean) * scale, max);
+  }
+
+  function bindNumber(input, owner, key, scale, max, formatter, afterInput = () => {}) {
+    const showSavedValue = () => { input.value = formatter.format(owner[key] / scale); };
+    showSavedValue();
+    input.addEventListener("input", () => {
+      const next = parseInput(input.value, scale, max);
+      if (next === null) {
+        input.setAttribute("aria-invalid", "true");
+        return;
+      }
+      input.removeAttribute("aria-invalid");
+      owner[key] = next;
+      afterInput(next);
+      update();
+    });
+    input.addEventListener("blur", () => {
+      input.removeAttribute("aria-invalid");
+      showSavedValue();
+    });
+    return showSavedValue;
+  }
+
+  function removeRow(collection, item, element, addButton) {
+    collection.splice(collection.indexOf(item), 1);
+    element.remove();
+    update();
+    addButton.focus();
+  }
+
+  function makeExpense(item, focus = false) {
+    const row = $("expense-template").content.firstElementChild.cloneNode(true);
+    const [name, amount] = row.querySelectorAll("input");
+    name.value = item.name;
+    name.addEventListener("input", () => { item.name = name.value; save(); });
+    bindNumber(amount, item, "amount", 100, 1000000000, moneyInput);
+    row.querySelector("button").addEventListener("click", () => removeRow(data.expenses, item, row, $("add-expense")));
+    $("expenses").append(row);
+    if (focus) name.focus();
+  }
+
+  function makeBand(item, focus = false) {
+    const row = $("band-template").content.firstElementChild.cloneNode(true);
+    const [name, percentInput, slider] = row.querySelectorAll("input");
+    name.value = item.name;
+    name.addEventListener("input", () => { item.name = name.value; save(); });
+    slider.value = String(item.rate / 100);
+    const showRate = bindNumber(percentInput, item, "rate", 100, 10000, decimal, rate => { slider.value = String(rate / 100); });
+    slider.addEventListener("input", () => {
+      item.rate = Math.round(Number(slider.value) * 100);
+      showRate();
+      update();
+    });
+    bandOutputs.set(item, row.querySelector("output"));
+    row.querySelector("button").addEventListener("click", () => {
+      bandOutputs.delete(item);
+      removeRow(data.bands, item, row, $("add-band"));
+    });
+    $("bands").append(row);
+    if (focus) name.focus();
+  }
+
+  bindNumber($("price"), data, "price", 100, 10000000, moneyInput);
+  bindNumber($("quantity"), data, "quantity", 1, 1000000, decimal);
+  bindNumber($("fee"), data, "fee", 100, 10000, decimal);
+  bindNumber($("other"), data, "other", 100, 1000000000, moneyInput);
+  $("adjustments").open = Boolean(data.fee || data.other);
+  data.expenses.forEach(item => makeExpense(item));
+  data.bands.forEach(item => makeBand(item));
+  $("add-expense").addEventListener("click", () => {
+    const item = { name: "", amount: 0 };
+    data.expenses.push(item);
+    makeExpense(item, true);
+    update();
+  });
+  $("add-band").addEventListener("click", () => {
+    const item = { name: "", rate: 0 };
+    data.bands.push(item);
+    makeBand(item, true);
+    update();
+  });
+
+  if (online) {
+    $("share").hidden = false;
+    $("share").addEventListener("click", async () => {
+      const link = new URL(location.href);
+      link.hash = "cenario=" + encodeURIComponent(JSON.stringify({ version: 1, data }));
+      try {
+        await navigator.clipboard.writeText(link.href);
+        display("status", "Link copiado com os valores atuais.");
+      } catch {
+        $("share-link").value = link.href;
+        $("share-dialog").showModal();
+        $("share-link").select();
+      }
+    });
+  }
+  update();
+  if (location.hash.startsWith("#cenario=")) {
+    try { history.replaceState(null, "", location.pathname + location.search); } catch {}
+  }
+</script>
+</body>
+</html>

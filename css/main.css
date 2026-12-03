@@ -1,0 +1,476 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ds-bg-page);
+  color: var(--ds-text-primary);
+  font-family: var(--ds-font-sans);
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   ALTERNÂNCIA DE MODO & CAMADA ÓPTICA DE TRANSIÇÃO ENTRE ROTAS
+   ========================================================================== */
+#institutional-view {
+  position: relative;
+  z-index: 10;
+  perspective: 1050px;
+  perspective-origin: 50% 50%;
+}
+
+body.is-institutional-route {
+  overflow-y: auto;
+}
+
+body.is-institutional-route #experience-layer {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+body.is-experience-route {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  scrollbar-width: none;
+}
+
+body.is-experience-route::-webkit-scrollbar {
+  display: none;
+}
+
+body.is-experience-route #app-shell {
+  display: none;
+}
+
+body.is-experience-route #experience-layer {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Durante qualquer transição entre páginas/Intro, o canvas óptico cobre a área de conteúdo */
+body.is-route-transitioning #experience-layer {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+body.is-route-transitioning #ojo-webgl-canvas {
+  z-index: 210 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Quando está saindo de HYPERBODY, mantém o HUD do 3D visível durante o warp de saída */
+body.is-route-transitioning.is-experience-route #ojo-webgl-canvas {
+  z-index: 5 !important;
+}
+
+@media (pointer: fine) {
+  body.is-experience-route,
+  body.is-experience-route button,
+  body.is-experience-route a,
+  body.is-experience-route canvas {
+    cursor: none !important;
+  }
+}
+
+/* ==========================================================================
+   WELCOME INDEX (Rota Principal /)
+   ========================================================================== */
+.ojo-welcome {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  padding: clamp(110px, calc(9 * var(--u)), 160px) var(--ds-page-margin-x) clamp(48px, calc(4 * var(--u)), 80px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.ojo-welcome__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--ds-palette-obsidian);
+}
+
+.ojo-welcome__fallback {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: saturate(0.85) brightness(0.65);
+}
+
+.ojo-welcome__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.ojo-welcome__video.is-ready { opacity: 1; }
+
+.ojo-welcome__overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--ds-surface-overlay-video);
+}
+
+.ojo-welcome__content {
+  position: relative;
+  z-index: 2;
+  max-width: clamp(320px, calc(46 * var(--u)), 860px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(20px, var(--ds-space-md), 34px);
+  transform-style: preserve-3d;
+}
+
+.ojo-welcome__content > * {
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+}
+
+.ojo-welcome__headline { white-space: pre-line; }
+.ojo-welcome__intro { max-width: 580px; }
+
+.ojo-welcome__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+  margin-top: 8px;
+}
+
+.ojo-welcome__secondary-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ojo-welcome__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-size-mono-xs);
+  letter-spacing: 0.18em;
+  color: var(--ds-text-muted);
+}
+
+.ojo-welcome__status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ds-accent-primary);
+  opacity: 0.65;
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.ojo-welcome__status-dot.is-ready {
+  background: #a3e635;
+  box-shadow: 0 0 10px rgba(163, 230, 53, 0.7);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   PÁGINAS INSTITUCIONAIS (/about, /work, /work/[slug], /contact)
+   ========================================================================== */
+.inst-page {
+  width: 100%;
+  max-width: calc(var(--ds-content-max-w) + (2 * var(--ds-page-margin-x)));
+  margin: 0 auto;
+  padding: clamp(112px, calc(8 * var(--u)), 156px) var(--ds-page-margin-x) clamp(72px, calc(6 * var(--u)), 120px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(44px, var(--ds-space-xl), 80px);
+  transform-style: preserve-3d;
+}
+
+.inst-page > *,
+.inst-hero > * {
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+}
+
+.inst-back-row { margin-bottom: -16px; }
+
+.inst-hero {
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  transform-style: preserve-3d;
+}
+
+.inst-lead { max-width: 660px; }
+
+.inst-mobile-banner {
+  margin-top: 8px;
+  padding: 14px 18px;
+  border-left: 2px solid var(--ds-accent-primary);
+  background: rgba(229, 169, 112, 0.08);
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-size-mono-sm);
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+  color: var(--ds-text-primary);
+}
+
+.inst-grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, var(--ds-space-xl), 72px);
+  border-top: 1px solid var(--ds-border-subtle);
+  padding-top: clamp(32px, var(--ds-space-lg), 54px);
+}
+
+.inst-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.inst-kicker {
+  color: var(--ds-text-muted);
+  margin-bottom: 18px;
+}
+
+.inst-pillar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.inst-pillar-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ds-border-subtle);
+  font-size: var(--ds-size-body-md);
+  color: var(--ds-text-primary);
+}
+
+.inst-clients-section {
+  border-top: 1px solid var(--ds-border-subtle);
+  padding-top: clamp(32px, var(--ds-space-lg), 54px);
+}
+
+.inst-clients-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--ds-border-subtle);
+  border: 1px solid var(--ds-border-subtle);
+}
+
+.inst-client-cell {
+  background: var(--ds-bg-page);
+  height: 88px;
+  display: grid;
+  place-items: center;
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-size-mono-sm);
+  letter-spacing: 0.2em;
+  color: var(--ds-text-muted);
+}
+
+.inst-bottom-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+  border-top: 1px solid var(--ds-border-subtle);
+  padding-top: 36px;
+}
+
+.inst-cases-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(24px, var(--ds-space-md), 40px);
+}
+
+.inst-case-stage {
+  width: 100%;
+  border: 1px solid var(--ds-border-subtle);
+  overflow: hidden;
+  background: #07090d;
+}
+
+.inst-case-hero-media {
+  width: 100%;
+  max-height: 68vh;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .inst-grid-2col,
+  .inst-cases-grid { grid-template-columns: 1fr; }
+  .inst-clients-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ==========================================================================
+   PALCO DE CENAS HYPERBODY (/experience)
+   ========================================================================== */
+#ojo-webgl-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.journey-container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.stage-section {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  perspective: 1050px;
+  perspective-origin: 50% 50%;
+}
+
+.stage-section.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 3;
+}
+
+.stage-section.is-transition-target {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ojo-stage-hit-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+}
+
+body:not(.show-legacy-hud) .exp-hud {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+/* Janela PiP da Webcam */
+.shared-cam-pip {
+  position: fixed;
+  left: calc(65 * var(--u, 1.25vw));
+  top: calc((var(--vh-rows, 45) - 8) * var(--u, 1.25vw));
+  width: calc(11 * var(--u, 1.25vw));
+  height: calc(6 * var(--u, 1.25vw));
+  z-index: 95;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(calc(0.5 * var(--u, 1.25vw)));
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.shared-cam-pip.visible { opacity: 1; transform: translateY(0); }
+
+.shared-cam-backdrop {
+  position: absolute;
+  inset: calc(-2 * var(--u, 1.25vw)) calc(-2.5 * var(--u, 1.25vw)) calc(-2 * var(--u, 1.25vw)) calc(-2.5 * var(--u, 1.25vw));
+  z-index: 0;
+  pointer-events: none;
+}
+
+.shared-cam-blur {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 68% at 50% 50%,
+    rgba(6, 8, 11, 0.84) 0%,
+    rgba(6, 8, 11, 0.56) 46%,
+    rgba(6, 8, 11, 0) 76%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 30%, rgba(0, 0, 0, 0.42) 58%, transparent 76%);
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 30%, rgba(0, 0, 0, 0.42) 58%, transparent 76%);
+}
+
+.shared-cam-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.10) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.10) 1px, transparent 1px);
+  background-size: calc(0.5 * var(--u, 1.25vw)) calc(0.5 * var(--u, 1.25vw));
+  background-position: 0 0;
+  -webkit-mask-image: radial-gradient(ellipse 66% 66% at 50% 50%, #000 22%, rgba(0, 0, 0, 0.45) 55%, transparent 74%);
+  mask-image: radial-gradient(ellipse 66% 66% at 50% 50%, #000 22%, rgba(0, 0, 0, 0.45) 55%, transparent 74%);
+}
+
+.shared-cam-frame {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: clamp(6px, calc(0.42 * var(--u, 1.25vw)), 10px);
+  overflow: hidden;
+  border: 1px solid rgba(243, 240, 234, 0.24);
+  background: #07080a;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+.shared-cam-frame video,
+.shared-cam-frame canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.cam-tag {
+  position: absolute;
+  top: calc(0.35 * var(--u, 7px));
+  left: calc(0.35 * var(--u, 7px));
+  height: calc(1 * var(--u, 18px));
+  line-height: calc(1 * var(--u, 18px));
+  padding: 0 calc(0.5 * var(--u, 9px));
+  border-radius: 4px;
+  font-family: var(--ds-font-mono);
+  font-size: clamp(8px, calc(0.44 * var(--u, 9px)), 9.5px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(243, 240, 234, 0.88);
+  background: rgba(8, 10, 14, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}

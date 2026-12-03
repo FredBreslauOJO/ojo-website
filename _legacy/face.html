@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avatar 3D Rigged - Pescoço, Cabeça e Expressões</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>Avatar Rigged do Zero · <a href="./index.html" style="color:#38bdf8;text-decoration:none;font-size:13px;">← Voltar p/ Mão</a></h1>
+        <p id="status">Rig 3D gerado com sucesso! Clique em "Ativar Câmera".</p>
+      </div>
+      <div class="controls">
+        <span class="badge" id="fps">0 FPS</span>
+        <select id="cameraSelect" style="display:none"></select>
+        <button id="btnStart">Ativar Câmera</button>
+        <button id="btnCalibrate" class="secondary" disabled>Calibrar Olhar (Espaço)</button>
+        <button id="btnDownloadGLB" class="secondary">Baixar head_rigged.glb</button>
+        <button id="btnDebug" class="secondary">Ajustes</button>
+      </div>
+    </header>
+
+    <main class="viewport" id="viewport">
+      <aside class="debug-panel" id="debugPanel">
+        <h3>Rig Limpo (Corpo Fixo)</h3>
+        <div style="color:#9ca3af;margin-bottom:10px;font-size:11px;line-height:1.4;">
+          <strong>Ossos ativos:</strong> <code>Torso</code> (fixo) → <code>Neck</code> (suave) → <code>Head</code> + <code>Jaw</code>, <code>EyeL/R</code>, <code>LidL/R</code>, <code>BrowL/R</code>
+        </div>
+        <label>
+          <span>Ver Esqueleto (Bones)</span>
+          <input type="checkbox" id="chkSkeleton" />
+        </label>
+        <label>
+          <span>Expressões Faciais</span>
+          <input type="checkbox" id="chkExpressions" checked />
+        </label>
+        <hr />
+        <label>
+          <span>Sensibilidade Rotação</span>
+          <input type="range" id="rngRotGain" min="0.6" max="1.8" step="0.05" value="1.15" />
+        </label>
+        <label>
+          <span>Divisão Pescoço vs Cabeça</span>
+          <input type="range" id="rngNeckShare" min="0.1" max="0.6" step="0.05" value="0.35" />
+        </label>
+        <hr />
+        <label>
+          <span>Inverter Sim/Não (Pitch)</span>
+          <input type="checkbox" id="chkInvPitch" />
+        </label>
+        <label>
+          <span>Inverter Esq/Dir (Yaw)</span>
+          <input type="checkbox" id="chkInvYaw" />
+        </label>
+        <label>
+          <span>Inverter Inclinação (Roll)</span>
+          <input type="checkbox" id="chkInvRoll" />
+        </label>
+        <button id="btnResetView" class="secondary full">Centralizar Câmera 3D</button>
+      </aside>
+
+      <div class="cam-preview" id="camBox" style="display:none">
+        <video id="webcam" playsinline muted autoplay></video>
+        <canvas id="overlay"></canvas>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./face.js"></script>
+</body>
+</html>

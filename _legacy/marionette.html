@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudo sobre Controle · Dança Contemporânea</title>
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    body { background: #111216; }
+    .topbar {
+      background: rgba(17, 18, 22, 0.92);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .tension-wrapper {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(400px, 78vw);
+      text-align: center;
+      pointer-events: none;
+      z-index: 15;
+    }
+    .tension-label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #a1a1aa;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .tension-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .tension-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #e11d48, #f59e0b, #f8fafc);
+      transform-origin: left center;
+    }
+    .art-hint {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(20, 21, 26, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 8px 20px;
+      border-radius: 99px;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      color: #d4d4d8;
+      pointer-events: none;
+      backdrop-filter: blur(10px);
+      z-index: 15;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>Estudo Coreográfico sobre Controle · 
+          <a href="./index.html" style="color:#cbd5e1;text-decoration:none;font-size:13px;">Mão</a> · 
+          <a href="./face.html" style="color:#cbd5e1;text-decoration:none;font-size:13px;">Rosto</a>
+        </h1>
+        <p id="status" style="color:#a1a1aa">Arraste qualquer articulação com fluidez. Solte para observar o retorno amortecido.</p>
+      </div>
+      <div class="controls">
+        <span class="badge" id="stateBadge">Estado: Em Respiração</span>
+        <button id="btnAudio" class="secondary">Ativar Som Acústico</button>
+        <button id="btnDebug" class="secondary">Ajustes</button>
+      </div>
+    </header>
+
+    <main class="viewport" id="viewport">
+      <div class="art-hint" id="artHint">Clique esquerdo puxa uma articulação · Clique direito orbita a luz do estúdio</div>
+
+      <aside class="debug-panel hidden" id="debugPanel">
+        <h3 style="color:#f8fafc">Direção Coreográfica</h3>
+        <label>
+          <span>Viscosidade / Damping</span>
+          <input type="range" id="rngDamping" min="0.4" max="2.0" step="0.1" value="1.15" />
+        </label>
+        <label>
+          <span>Intensidade da Resistência</span>
+          <input type="range" id="rngRebel" min="0.5" max="2.2" step="0.1" value="1.25" />
+        </label>
+        <label>
+          <span>Fôlego / Paciência</span>
+          <input type="range" id="rngPatience" min="0.5" max="2.5" step="0.1" value="1.2" />
+        </label>
+        <label>
+          <span>Pontos de Toque Visíveis</span>
+          <input type="checkbox" id="chkHotspots" checked />
+        </label>
+        <hr />
+        <button id="btnForceBreak" class="secondary full">Disparar Ruptura (Solo)</button>
+        <button id="btnResetCam" class="secondary full">Enquadramento Original</button>
+      </aside>
+
+      <div class="tension-wrapper">
+        <div class="tension-label" id="tensionLabel">Submissão / Limiar de Ruptura</div>
+        <div class="tension-track">
+          <div class="tension-fill" id="tensionFill"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./marionette.js"></script>
+</body>
+</html>
