@@ -144,30 +144,6 @@
   max-width: 52ch;
 }
 
-/* ─── Grid de portfolio ─── */
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-6);
-}
-
-.portfolio-grid--3col {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-@media (max-width: 1024px) {
-  .portfolio-grid--3col {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 640px) {
-  .portfolio-grid,
-  .portfolio-grid--3col {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* ─── Página de case/projeto ─── */
 .case-header {
   padding-top: var(--space-20);

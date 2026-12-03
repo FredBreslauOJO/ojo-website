@@ -1,0 +1,504 @@
+/* ==========================================================================
+   OJO STUDIO · DESIGN SYSTEM COMPONENTS
+   ========================================================================== */
+
+/* 1. TIPOGRAFIA EDITORIAL */
+.ds-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-xs);
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-size-mono-sm);
+  letter-spacing: var(--ds-tracking-mono-wide);
+  text-transform: uppercase;
+  color: var(--ds-text-secondary);
+}
+
+.ds-eyebrow::before {
+  content: '';
+  width: clamp(22px, calc(2 * var(--u)), 36px);
+  height: 1px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.ds-display-hero {
+  font-family: var(--ds-font-display);
+  font-weight: var(--ds-weight-regular);
+  font-size: var(--ds-size-display-hero);
+  line-height: var(--ds-leading-tight);
+  letter-spacing: var(--ds-tracking-display);
+  color: var(--ds-text-primary);
+  margin: 0;
+}
+
+.ds-display-xl {
+  font-family: var(--ds-font-display);
+  font-weight: var(--ds-weight-regular);
+  font-size: var(--ds-size-display-xl);
+  line-height: var(--ds-leading-tight);
+  letter-spacing: var(--ds-tracking-display);
+  color: var(--ds-text-primary);
+  margin: 0;
+}
+
+.ds-heading-md {
+  font-family: var(--ds-font-display);
+  font-weight: var(--ds-weight-regular);
+  font-size: var(--ds-size-heading-md);
+  line-height: var(--ds-leading-snug);
+  letter-spacing: var(--ds-tracking-heading);
+  color: var(--ds-text-primary);
+  margin: 0;
+}
+
+.ds-body-editorial {
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-size-body-lg);
+  line-height: var(--ds-leading-relaxed);
+  letter-spacing: var(--ds-tracking-body);
+  color: var(--ds-text-secondary);
+  margin: 0;
+}
+
+.ds-body-mono {
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-size-mono-md);
+  line-height: var(--ds-leading-mono);
+  letter-spacing: var(--ds-tracking-mono-base);
+  text-transform: uppercase;
+  color: var(--ds-text-secondary);
+  margin: 0;
+}
+
+/* 2. BOTÕES COMPARTILHADOS (Circle Harpoon CTA & Pill Button) */
+.ds-btn-circle {
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(12px, var(--ds-space-sm), 18px);
+  color: var(--ds-text-primary);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ds-btn-circle__icon {
+  width: clamp(36px, calc(2 * var(--u)), 46px);
+  height: clamp(36px, calc(2 * var(--u)), 46px);
+  border-radius: 50%;
+  border: 1.3px solid var(--ds-border-default);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition:
+    background-color var(--ds-dur-base) var(--ds-ease-out-quint),
+    border-color var(--ds-dur-base) var(--ds-ease-out-quint),
+    color var(--ds-dur-base) var(--ds-ease-out-quint),
+    transform var(--ds-dur-base) var(--ds-ease-out-quint);
+}
+
+.ds-btn-circle__svg {
+  width: 54%;
+  height: 54%;
+  display: block;
+  transition: transform var(--ds-dur-base) var(--ds-ease-out-quint);
+}
+
+.ds-btn-circle__label {
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-size-mono-md);
+  letter-spacing: 0.17em;
+  word-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ds-text-secondary);
+  transition:
+    color var(--ds-dur-base) ease,
+    transform var(--ds-dur-base) var(--ds-ease-out-quint);
+}
+
+.ds-btn-circle:hover .ds-btn-circle__icon {
+  border-color: var(--ds-text-primary);
+  background: var(--ds-text-primary);
+  color: var(--ds-text-inverse);
+}
+
+.ds-btn-circle:hover .ds-btn-circle__svg {
+  transform: translateX(2px);
+}
+
+.ds-btn-circle:hover .ds-btn-circle__label {
+  color: var(--ds-text-primary);
+  transform: translateX(4px);
+}
+
+.ds-btn-circle--sm .ds-btn-circle__icon {
+  width: 28px;
+  height: 28px;
+}
+
+.ds-btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 16px;
+  border-radius: var(--ds-radius-pill);
+  border: 1px solid var(--ds-border-default);
+  background: transparent;
+  color: var(--ds-text-secondary);
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-size-mono-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color var(--ds-dur-base) ease,
+    color var(--ds-dur-base) ease,
+    background-color var(--ds-dur-base) ease;
+}
+
+.ds-btn-pill:hover,
+.ds-btn-pill.is-active {
+  border-color: var(--ds-text-primary);
+  color: var(--ds-text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* 3. NAVEGAÇÃO GLOBAL INSTITUCIONAL & SELETOR DE IDIOMA */
+.ds-global-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(64px, calc(4 * var(--u)), 84px);
+  padding: 0 var(--ds-page-margin-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 220;
+  background: linear-gradient(180deg, rgba(9, 10, 13, 0.78) 0%, rgba(9, 10, 13, 0) 100%);
+  pointer-events: none;
+}
+
+.ds-global-header > * {
+  pointer-events: auto;
+}
+
+.ds-brand-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.ds-brand-img {
+  width: clamp(54px, calc(3.8 * var(--u)), 76px);
+  height: auto;
+  display: block;
+  filter: grayscale(100%) contrast(1.08);
+  transition:
+    filter 0.38s var(--ds-ease-out-quint),
+    transform 0.35s var(--ds-ease-out-quint);
+}
+
+.ds-brand-link:hover .ds-brand-img,
+.ds-brand-link:active .ds-brand-img {
+  filter: grayscale(0%) saturate(1.1);
+  transform: scale(1.04);
+}
+
+.ds-global-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, calc(1.8 * var(--u)), 36px);
+}
+
+.ds-global-nav__link {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 6px 0;
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-size-mono-sm);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ds-text-secondary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--ds-dur-fast) ease;
+}
+
+.ds-global-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 1px;
+  background: var(--ds-accent-primary);
+  transition: width var(--ds-dur-base) var(--ds-ease-out-quint);
+}
+
+.ds-global-nav__link:hover,
+.ds-global-nav__link.is-current {
+  color: var(--ds-text-primary);
+}
+
+.ds-global-nav__link.is-current::after {
+  width: 100%;
+}
+
+.ds-header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Seletor Discreto de Idioma (PT | EN) */
+.ds-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-size-mono-xs);
+  letter-spacing: 0.16em;
+}
+
+.ds-lang-switch__btn {
+  background: none;
+  border: none;
+  padding: 4px 5px;
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  color: var(--ds-text-muted);
+  cursor: pointer;
+  transition: color var(--ds-dur-fast) ease;
+}
+
+.ds-lang-switch__btn:hover {
+  color: var(--ds-text-secondary);
+}
+
+.ds-lang-switch__btn[aria-pressed="true"] {
+  color: var(--ds-text-primary);
+  font-weight: var(--ds-weight-semibold);
+}
+
+.ds-lang-switch__sep {
+  color: var(--ds-border-default);
+  user-select: none;
+}
+
+/* Barra Discreta Institucional durante HYPERBODY (Canto superior esquerdo na grade 80u) */
+.ds-exp-escape-bar {
+  position: fixed;
+  top: calc(1 * var(--u));
+  left: calc(4 * var(--u));
+  height: calc(2 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, calc(1 * var(--u)), 22px);
+  z-index: 160;
+  pointer-events: auto;
+}
+
+.ds-exp-escape-link {
+  background: none;
+  border: none;
+  padding: 4px 0;
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-size-mono-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ds-text-secondary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--ds-dur-fast) ease;
+}
+
+.ds-exp-escape-link:hover {
+  color: var(--ds-text-primary);
+}
+
+/* 4. CARDS EDITORIAIS (Portfólio & Cases) */
+.ds-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ds-border-subtle);
+  background: var(--ds-surface-card);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ds-text-primary);
+  transition:
+    border-color var(--ds-dur-base) ease,
+    transform var(--ds-dur-base) var(--ds-ease-out-quint);
+}
+
+.ds-card:hover {
+  border-color: var(--ds-border-default);
+  transform: translateY(-3px);
+}
+
+.ds-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #0c1219;
+  overflow: hidden;
+}
+
+.ds-card__media video,
+.ds-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s var(--ds-ease-out-expo);
+}
+
+.ds-card:hover .ds-card__media video,
+.ds-card:hover .ds-card__media img {
+  transform: scale(1.04);
+}
+
+.ds-card__body {
+  padding: 22px 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 5. LOADING SCREEN & TRATAMENTO DE FALHAS (Cenários B e C) */
+.ds-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  background: rgba(9, 10, 13, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--ds-dur-base) ease, visibility var(--ds-dur-base) ease;
+}
+
+.ds-loader.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ds-loader__inner {
+  max-width: 440px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.ds-loader__lens {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+}
+
+.ds-loader__ring-outer,
+.ds-loader__ring-inner {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--ds-border-default);
+}
+
+.ds-loader__ring-outer {
+  inset: 0;
+  border-top-color: var(--ds-accent-primary);
+  animation: dsLensSpin 2.4s linear infinite;
+}
+
+.ds-loader__ring-inner {
+  inset: 14px;
+  border-bottom-color: var(--ds-text-primary);
+  animation: dsLensSpin 1.8s linear infinite reverse;
+}
+
+@keyframes dsLensSpin {
+  to { transform: rotate(360deg); }
+}
+
+.ds-loader__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* 6. FORMULÁRIOS MINIMALISTAS (Contato) */
+.ds-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.ds-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ds-field__label {
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-size-mono-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ds-text-muted);
+}
+
+.ds-input,
+.ds-textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ds-border-default);
+  padding: 10px 0;
+  color: var(--ds-text-primary);
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-size-body-md);
+  outline: none;
+  transition: border-color var(--ds-dur-fast) ease;
+}
+
+.ds-input:focus,
+.ds-textarea:focus {
+  border-bottom-color: var(--ds-accent-primary);
+}
+
+.ds-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+/* Responsividade da Navegação Global no Mobile */
+@media (max-width: 860px) {
+  .ds-global-nav__link[data-desktop-only="true"] {
+    display: none;
+  }
+  .ds-global-nav {
+    gap: 14px;
+  }
+  .ds-global-nav__link {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+}

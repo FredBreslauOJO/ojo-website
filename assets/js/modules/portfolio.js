@@ -15,7 +15,7 @@ const TABLE = 'projects'
 export async function getProjects({ publishedOnly = true, locale = 'pt' } = {}) {
   let query = supabase
     .from(TABLE)
-    .select('id, slug, title, client, category, year, cover_image, featured, order_index, locale_pt, locale_en')
+    .select('id, slug, title, client, category, year, cover_image, excerpt, featured, order_index, locale_pt, locale_en')
     .order('order_index', { ascending: true })
 
   if (publishedOnly) {

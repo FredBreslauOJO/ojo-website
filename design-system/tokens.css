@@ -1,0 +1,160 @@
+/* ==========================================================================
+   OJO STUDIO · DESIGN SYSTEM TOKENS (Single Source of Truth)
+   ========================================================================== */
+
+:root {
+  /* 1. PALETA BASE (Primitivos) */
+  --ds-palette-obsidian: #090a0d;
+  --ds-palette-charcoal: #12141a;
+  --ds-palette-slate-dark: #1a1d26;
+  --ds-palette-taupe: #cbc4ba;
+  --ds-palette-taupe-light: #dcd6cd;
+  --ds-palette-ivory: #f3f0ea;
+  --ds-palette-white: #ffffff;
+  --ds-palette-amber: #e5a970;
+  --ds-palette-amber-deep: #9a5220;
+  --ds-palette-cyan: #38bdf8;
+  --ds-palette-crimson: #fb7185;
+
+  /* 2. TOKENS SEMÂNTICOS (Tema Padrão Escuro: Index, Institucional e Cenas 02-08) */
+  --ds-bg-page: var(--ds-palette-obsidian);
+  --ds-surface-elevated: rgba(18, 20, 26, 0.88);
+  --ds-surface-card: rgba(255, 255, 255, 0.03);
+  --ds-surface-glass: rgba(12, 13, 17, 0.76);
+  --ds-surface-overlay-video: linear-gradient(
+    180deg,
+    rgba(8, 9, 12, 0.68) 0%,
+    rgba(8, 9, 12, 0.48) 48%,
+    rgba(8, 9, 12, 0.82) 100%
+  );
+
+  --ds-text-primary: var(--ds-palette-ivory);
+  --ds-text-secondary: rgba(243, 240, 234, 0.72);
+  --ds-text-muted: rgba(243, 240, 234, 0.48);
+  --ds-text-inverse: #141413;
+
+  --ds-border-subtle: rgba(243, 240, 234, 0.12);
+  --ds-border-default: rgba(243, 240, 234, 0.34);
+  --ds-border-strong: rgba(243, 240, 234, 0.82);
+
+  --ds-accent-primary: var(--ds-palette-amber);
+  --ds-accent-feedback: var(--ds-palette-cyan);
+  --ds-accent-danger: var(--ds-palette-crimson);
+
+  /* 3. TIPOGRAFIA */
+  --ds-font-display: 'Gloock', Georgia, serif;
+  --ds-font-mono: 'azo-mono-web', 'azo-mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ds-font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --ds-weight-regular: 400;
+  --ds-weight-medium: 500;
+  --ds-weight-semibold: 600;
+
+  --ds-size-display-hero: clamp(34px, calc(2.85 * var(--u)), 68px);
+  --ds-size-display-xl: clamp(28px, calc(2.15 * var(--u)), 52px);
+  --ds-size-display-lg: clamp(24px, calc(1.75 * var(--u)), 40px);
+  --ds-size-heading-md: clamp(18px, calc(1.15 * var(--u)), 24px);
+  --ds-size-body-lg: clamp(15px, calc(0.88 * var(--u)), 18px);
+  --ds-size-body-md: clamp(13.5px, calc(0.75 * var(--u)), 15.5px);
+  --ds-size-mono-md: clamp(9.5px, calc(0.54 * var(--u)), 11px);
+  --ds-size-mono-sm: clamp(8.5px, calc(0.50 * var(--u)), 10px);
+  --ds-size-mono-xs: clamp(8px, calc(0.46 * var(--u)), 9.5px);
+
+  --ds-tracking-display: 0.055em;
+  --ds-tracking-heading: 0.03em;
+  --ds-tracking-mono-wide: 0.20em;
+  --ds-tracking-mono-base: 0.13em;
+  --ds-tracking-body: 0.01em;
+
+  --ds-leading-tight: 1.08;
+  --ds-leading-snug: 1.25;
+  --ds-leading-relaxed: 1.75;
+  --ds-leading-mono: 1.95;
+
+  /* 4. GRID & ESPAÇAMENTO (Desktop: 80 colunas) */
+  --u: calc(100vw / 80);
+  --vh-rows: 45;
+  --ds-grid-columns: 80;
+  --ds-page-margin-x: calc(4 * var(--u));
+  --ds-page-margin-top: calc(1 * var(--u));
+  --ds-content-max-w: calc(72 * var(--u));
+
+  --ds-space-2xs: calc(0.25 * var(--u));
+  --ds-space-xs: calc(0.5 * var(--u));
+  --ds-space-sm: calc(1 * var(--u));
+  --ds-space-md: calc(2 * var(--u));
+  --ds-space-lg: calc(3 * var(--u));
+  --ds-space-xl: calc(4 * var(--u));
+  --ds-space-2xl: calc(6 * var(--u));
+
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 10px;
+  --ds-radius-pill: 999px;
+
+  /* 5. MOVIMENTO & CURVAS */
+  --ds-dur-fast: 180ms;
+  --ds-dur-base: 300ms;
+  --ds-dur-slow: 560ms;
+  --ds-dur-cinematic: 850ms;
+
+  --ds-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ds-ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ds-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Tema Claro Semântico (ex: Scene 01 sobre céu taupe) */
+[data-ds-theme="light"],
+.ojo-ui[data-theme="light"] {
+  --ds-bg-page: var(--ds-palette-taupe);
+  --ds-surface-elevated: rgba(220, 214, 205, 0.84);
+  --ds-surface-card: rgba(22, 21, 20, 0.04);
+  --ds-surface-glass: rgba(220, 214, 205, 0.65);
+
+  --ds-text-primary: #161514;
+  --ds-text-secondary: rgba(22, 21, 20, 0.74);
+  --ds-text-muted: rgba(22, 21, 20, 0.50);
+  --ds-text-inverse: #dcd6cd;
+
+  --ds-border-subtle: rgba(22, 21, 20, 0.14);
+  --ds-border-default: rgba(22, 21, 20, 0.36);
+  --ds-border-strong: rgba(22, 21, 20, 0.85);
+
+  --ds-accent-primary: var(--ds-palette-amber-deep);
+}
+
+/* Breakpoint Tablet (40 unidades equivalentes) */
+@media (max-width: 1080px) {
+  :root {
+    --ds-grid-columns: 40;
+    --ds-page-margin-x: 5vw;
+    --ds-content-max-w: 90vw;
+    --ds-space-xs: 8px;
+    --ds-space-sm: 16px;
+    --ds-space-md: 28px;
+    --ds-space-lg: 42px;
+    --ds-space-xl: 56px;
+    --ds-space-2xl: 80px;
+  }
+}
+
+/* Breakpoint Mobile (12 colunas editoriais) */
+@media (max-width: 860px) {
+  :root {
+    --ds-grid-columns: 12;
+    --ds-page-margin-x: 20px;
+    --ds-content-max-w: calc(100vw - 40px);
+    --ds-size-display-hero: clamp(30px, 8.5vw, 42px);
+    --ds-size-display-xl: clamp(26px, 7vw, 36px);
+    --ds-size-display-lg: clamp(22px, 6vw, 30px);
+  }
+}
+
+/* Redução de Movimento (Acessibilidade) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-dur-fast: 80ms;
+    --ds-dur-base: 120ms;
+    --ds-dur-slow: 180ms;
+    --ds-dur-cinematic: 220ms;
+  }
+}
