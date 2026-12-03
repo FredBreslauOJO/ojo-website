@@ -1180,14 +1180,10 @@ projectForm.onsubmit = async e => {
       try {
         coverUrl = await uploadPendingImage(slug)
       } catch (uploadErr) {
-        // If storage not configured, warn but continue with URL field
-        if (fd.get('cover_image').trim()) {
-          coverUrl = fd.get('cover_image').trim()
-          showToast('Upload direto não disponível. URL manual mantida.', true)
-        } else {
-          showToast('Falha no upload. Configure o bucket "covers" no Supabase Storage, ou cole uma URL.', true)
-          coverUrl = null
-        }
+        // Upload falhou: não salva o projeto, para não apagar a capa atual
+        console.error('[admin] upload da capa falhou', uploadErr)
+        showToast('Falha no upload da imagem: ' + (uploadErr.message || uploadErr) + '. O projeto não foi salvo.', true)
+        return
       }
     }
 
