@@ -7,6 +7,7 @@ function isLocalStaticServer() {
     window.location.protocol === 'file:' ||
     host === '127.0.0.1' ||
     host === 'localhost' ||
+    host.endsWith('github.io') || // [integração] GitHub Pages não reescreve rotas: usa #/rota
     window.location.pathname.endsWith('.html')
   );
 }

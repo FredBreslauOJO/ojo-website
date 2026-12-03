@@ -28,7 +28,7 @@ Páginas:
 
 ## O que foi alterado nos arquivos do Fred
 
-Só três arquivos, todos marcados com o comentário `[integração]`.
+Só quatro arquivos, todos marcados com o comentário `[integração]`.
 Ao trazer uma versão nova do Fred, reaplique estes pontos:
 
 1. **`app.js`**
@@ -41,6 +41,9 @@ Ao trazer uma versão nova do Fred, reaplique estes pontos:
    depois de `css/ui.css`.
 3. **`vercel.json`**: `intro/` incluído na lista de pastas que não são
    redirecionadas para o app.
+4. **`core/router.js`**: em `isLocalStaticServer()`, `host.endsWith('github.io')`
+   faz o GitHub Pages usar rotas com `#` (`.../ojo-website/#/work`), como no `localhost`.
+   Na Vercel nada muda: as rotas continuam `/work`.
 
 Os arquivos `design-system/`, `i18n/`, `core/`, `css/`, `pages/institutionalPages.js`
 e `pages/casesData.js` estão idênticos aos do Fred. `casesData.js` não é mais usado
@@ -60,6 +63,11 @@ Home, sobre e contato antigos (`index.html`, `sobre.html`, `contato.html`, `404.
 a página avulsa `portfolio.html` e o CSS/JS que só eles usavam
 (`assets/css/base|components|layout|tokens|admin.css`, `assets/js/modules/auth.js` e `ui.js`,
 `assets/mannequin-loop.*`). Tudo continua no histórico do git.
+
+## Publicar no GitHub Pages (validação)
+
+Funciona sem configuração extra: as rotas usam `#`. O Pages publica uma branch só;
+para ver esta, em Settings → Pages troque a branch para `integracao` (ou faça o merge no `main`).
 
 ## Publicar na Vercel (quando finalizar)
 
