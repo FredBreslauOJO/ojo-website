@@ -181,5 +181,27 @@ L.words=function(d){var big=!!d.big;
  if(d.contact)o+=rv('fade',1.2,'<span class="eyebrow" style="letter-spacing:.2em">'+esc(d.contact)+'</span>','position:absolute;left:140px;bottom:70px');
  return o+'</div>'};
 
-window.LAYOUTS=L;window.LX={tx:tx};
+
+/* ── templates (slides criados por apresentação no menu de slides) ── */
+var brk=function(t){return String(t||'').split(/\n+/).map(function(x){return x.trim()}).filter(Boolean)};
+var ytId=function(u){u=String(u||'').trim();var m=u.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);return m?m[1]:(/^[A-Za-z0-9_-]{11}$/.test(u)?u:'')};
+var empty=function(t){return '<div class="tpl-empty">'+esc(t)+'</div>'};
+L.tpl_image=function(d){var o=d.img?'<div class="media maskr" style="inset:0;position:absolute;border-radius:0;--d:0;background:'+(d.fit==='contain'?'transparent':'#111')+'"><img src="'+esc(d.img)+'" alt="" style="object-fit:'+(d.fit==='contain'?'contain':'cover')+'"></div>':empty('Image: add it in the slides menu (G › Edit)');
+ if(d.title||d.caption)o+='<div class="pad"'+(d.fit==='contain'?'':' style="background:linear-gradient(0deg,rgba(0,0,0,.72),transparent 50%)"')+'>'
+  +(d.title?'<div style="position:absolute;left:140px;bottom:'+(d.caption?190:110)+'px;width:1400px">'+title('h3',brk(d.title),.5,.1)+'</div>':'')
+  +(d.caption?rv('',.8,'<p class="p lg" style="color:inherit">'+tx(d.caption)+'</p>','position:absolute;left:140px;bottom:110px;width:1300px'):'')+'</div>';
+ return o};
+L.tpl_video=function(d){var id=ytId(d.url),w=d.title?1408:1536,h=w*9/16,x=(1920-w)/2,y=d.title?210:(1080-h)/2;
+ return '<div class="pad">'+(d.title?'<div style="position:absolute;left:'+x+'px;top:96px;width:'+w+'px">'+title('h4',brk(d.title),0,.1)+'</div>':'')
+  +rv('fade',.2,id?'<iframe data-yt="'+id+'" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0;display:block"></iframe>':empty('YouTube video: paste the link in the slides menu (G › Edit)'),pos(x,y,w,h)+'background:#000;border-radius:6px;overflow:hidden')+'</div>'};
+L.tpl_text=function(d){var t=brk(d.title),big=String(d.title||'').length<=44;
+ return '<div class="pad">'+(d.eyebrow?rv('fade',0,esc(d.eyebrow),'position:absolute;left:140px;top:130px','div').replace('class="rv fade"','class="rv fade eyebrow"'):'')
+  +'<div style="position:absolute;left:140px;top:220px;width:1500px">'+(t.length?title(big?'h2':'h3',t,.1,.1):empty('Headline'))+'</div>'
+  +(d.body?rv('',.5,'<p class="p lg" style="white-space:pre-line">'+tx(d.body)+'</p>','position:absolute;left:140px;bottom:120px;width:1180px'):'')+'</div>'};
+L.tpl_topics=function(d){var it=(d.items||[]).filter(function(x){return x&&(x.t||x.d)}),n=Math.max(it.length,1),gap=n>3?44:80,w=(1640-gap*(n-1))/n;
+ var o='<div class="pad">'+(d.eyebrow?rv('fade',0,esc(d.eyebrow),'position:absolute;left:140px;top:130px','div').replace('class="rv fade"','class="rv fade eyebrow"'):'')
+  +'<div style="position:absolute;left:140px;top:210px;width:1500px">'+(d.title?title('h3',brk(d.title),.1,.1):empty('Short headline'))+'</div>';
+ it.forEach(function(x,i){o+=rv('rowline',.4+i*.12,'<div class="num" style="margin-bottom:22px">0'+(i+1)+'</div>'+(x.t?'<div class="h4" style="margin-bottom:18px;font-size:'+(n>3?34:40)+'px">'+tx(x.t)+'</div>':'')+(x.d?'<p class="p" style="font-size:'+(n>3?22:26)+'px">'+tx(x.d)+'</p>':''),pos(140+i*(w+gap),430,w))});
+ return o+(d.foot?rv('',.4+n*.12+.2,'<p class="p lg" style="color:inherit">'+tx(d.foot)+'</p>','position:absolute;left:140px;bottom:100px;width:1400px'):'')+'</div>'};
+window.LAYOUTS=L;window.LX={tx:tx,ytId:ytId};
 })();
