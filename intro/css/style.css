@@ -268,3 +268,7 @@ html:not(.can-edit) .fill:hover{border-color:rgba(243,239,232,.22)}
 #slidesBtn:hover{opacity:1;color:var(--or);border-color:var(--or)}
 html.can-edit #slidesBtn{display:block}
 #overview:not([hidden])~#slidesBtn,#editor:not([hidden])~#slidesBtn{display:none!important}
+
+/* menu de slides: seta à esquerda volta para a lista de apresentações do admin */
+#overview header button.ov-backadmin{align-self:center;width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;margin-right:-10px;flex-shrink:0}
+#overview header button.ov-backadmin svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
