@@ -193,7 +193,7 @@ function renderOv(){
     g.appendChild(d)});
 }
 function commit(){var id=list[cur]&&list[cur].id;build();cur=-1;var at=list.findIndex(function(x){return x.id===id});go(at<0?0:at,true);renderOv();renderNotes()}
-$('#ovBack').onclick=closeOv;if($('#ovNotes'))$('#ovNotes').onclick=openNotes;$('#ovClose').onclick=function(){location.href='https://fredbreslauojo.github.io/ojo-website/admin.html'};$('#ovReset').onclick=function(){order=null;hidden=DEFH.slice();edits={};store.set('order',null);store.set('hidden',hidden);store.set('edits',{});store.set('edits.en',{});sbSave();commit()};
+$('#ovBack').onclick=closeOv;if($('#ovNotes'))$('#ovNotes').onclick=openNotes;$('#ovClose').onclick=function(){location.href='https://intro.ojo-studio.com/admin'};$('#ovReset').onclick=function(){order=null;hidden=DEFH.slice();edits={};store.set('order',null);store.set('hidden',hidden);store.set('edits',{});store.set('edits.en',{});sbSave();commit()};
 
 /* motivo visual: waves | dots | rings (tecla M alterna) */
 var MOTIFS=['waves','dots','rings'],motif=store.get('motif','waves'),mx=.5,my=.5;

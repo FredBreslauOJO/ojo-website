@@ -1,5 +1,12 @@
 {
   "rewrites": [
-    { "source": "/:slug([a-z0-9-]+)", "destination": "/?pid=:slug" }
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/:slug([a-z0-9-]+)",
+      "destination": "/?pid=:slug"
+    }
   ]
 }
