@@ -46,7 +46,7 @@ e o que é nosso.
 
 ## Painel Admin
 
-Acesse em `/admin.html`.
+Acesse em `intro.ojo-studio.com/admin` (arquivo `intro/admin.html`).
 
 Funcionalidades:
 - Dashboard com estatísticas (projetos publicados, mensagens)

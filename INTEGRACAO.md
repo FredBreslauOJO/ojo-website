@@ -23,7 +23,7 @@ Páginas:
 | `/`, `/experience`, `/about`, `/contact` | Fred, sem alteração |
 | `/work` | Nosso: roleta com projetos do Supabase (`pages/workRoulette.js`) |
 | `/work/[slug]` | Nosso: case com dados do Supabase (`pages/caseDetailSupabase.js`) |
-| `/admin.html` | Nosso: projetos e apresentações |
+| `intro.ojo-studio.com/admin` | Nosso: painel de projetos e apresentações (`intro/admin.html`). O `/admin.html` da raiz só redireciona para lá |
 | `/intro/` | Nosso: apresentações comerciais (também publicado em intro.ojo-studio.com) |
 
 ## O que foi alterado nos arquivos do Fred
@@ -55,7 +55,7 @@ pelas rotas, mas foi mantido para não divergir do repo dele.
 - `assets/css/work.css`: estilos dessas duas rotas, só com tokens `--ds-*`.
 - `assets/js/config/supabase.js` e `assets/js/modules/portfolio.js`: acesso ao Supabase
   (somente a chave pública `anon`).
-- `admin.html`, `intro/`, `schema.sql`, `seed_projects.sql`.
+- `intro/admin.html` (painel), `admin.html` (redirecionamento), `intro/`, `schema.sql`, `seed_projects.sql`.
 
 ## Removido nesta integração
 
