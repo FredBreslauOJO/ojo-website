@@ -214,7 +214,7 @@ addEventListener('keydown',function(e){
   else if(k==='ArrowLeft'||k==='PageUp'||k==='ArrowUp'){e.preventDefault();prev()}
   else if(k==='Home')go(0);else if(k==='End')go(list.length-1);
   else if((k==='g'||k==='G')&&canEdit)openOv();
-  else if(k==='Escape'&&canEdit)toAdmin();
+  else if(k==='Escape'){if(canEdit)toAdmin();else toStart()}
   else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
   else if(k==='t'||k==='T'){var m=['auto'].concat(TRS);tmode=m[(m.indexOf(tmode)+1)%m.length];store.set('tmode',tmode);toast('Transition: '+(tmode==='auto'?'mixed (auto)':tmode))}
   else if(k==='h'||k==='H'||k==='?')$('#help').hidden=false;
@@ -379,7 +379,12 @@ function draw(c,t){
 function setLang(l){lang=l;window.LANG=l;store.set('lang',l);edits=store.get(ek(),{});document.documentElement.lang=l==='en'?'en':'pt-BR';NOTES=(l==='en'&&DECK.notesEn)?DECK.notesEn:(DECK.notes||{});var b=$('#ovLang');if(b)b.textContent=l==='en'?'Language: EN':'Language: PT-BR'}
 function switchLang(l){setLang(l);commit();toast(l==='en'?'Language: English':'Language: Portuguese (BR)')}
 var st=$('#start');
-function begin(l){if(l&&l!==lang)setLang(l);closeOv();closeEd();build();cur=-1;go(0,true);st.classList.add('out');setTimeout(function(){st.hidden=true},1000)}
+var stT=null;
+function begin(l){if(l&&l!==lang)setLang(l);closeOv();closeEd();build();cur=-1;go(0,true);st.classList.add('out');clearTimeout(stT);stT=setTimeout(function(){st.hidden=true},1000)}
+/* Esc do cliente (sem login): volta para a tela de abertura, onde escolhe o idioma e dá play */
+function toStart(){clearTimeout(stT);closeOv();closeEd();
+  $$('#slides video').forEach(function(v){try{v.pause()}catch(e){}});$$('#slides iframe[data-yt]').forEach(function(f){f.removeAttribute('src')});
+  st.hidden=false;void st.offsetWidth;st.classList.remove('out')}
 $$('#start [data-lang]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();begin(b.dataset.lang)})});
 $('#startPlay').addEventListener('click',function(){begin(lang)});
 $('#startPlay').addEventListener('mouseenter',function(){var v=$('#startPlay video');if(v&&!v.src){v.src=v.dataset.src}if(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}});
