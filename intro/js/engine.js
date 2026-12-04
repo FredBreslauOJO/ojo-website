@@ -199,6 +199,9 @@ function openNotes(){if(nw&&!nw.closed){nw.focus();renderNotes();return}
   renderNotes()}
 setInterval(function(){if(!nw||nw.closed)return;var t=Math.floor((Date.now()-nT0)/1000),el=nw.document.getElementById('tm');if(el)el.textContent=pad(Math.floor(t/60))+':'+pad(t%60)},1000);
 function next(){go(cur+1)}function prev(){go(cur-1)}
+/* Esc (logado): sai da apresentação e volta para a lista de apresentações do admin */
+var ADMIN_PRES='https://intro.ojo-studio.com/admin#presentations';
+function toAdmin(){location.href=ADMIN_PRES}
 
 /* teclado, roda, toque, clique */
 addEventListener('keydown',function(e){
@@ -211,6 +214,7 @@ addEventListener('keydown',function(e){
   else if(k==='ArrowLeft'||k==='PageUp'||k==='ArrowUp'){e.preventDefault();prev()}
   else if(k==='Home')go(0);else if(k==='End')go(list.length-1);
   else if((k==='g'||k==='G')&&canEdit)openOv();
+  else if(k==='Escape'&&canEdit)toAdmin();
   else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
   else if(k==='t'||k==='T'){var m=['auto'].concat(TRS);tmode=m[(m.indexOf(tmode)+1)%m.length];store.set('tmode',tmode);toast('Transition: '+(tmode==='auto'?'mixed (auto)':tmode))}
   else if(k==='h'||k==='H'||k==='?')$('#help').hidden=false;
@@ -339,7 +343,7 @@ function saveTpl(){var c=custom.find(function(x){return x.id===tplId});if(!c){cl
   /* slide novo: fecha o menu e mostra o resultado; edição de um existente: continua no menu */
   if(wasNew){closeOv();var at=list.findIndex(function(x){return x.id===c.id});if(at>=0)go(at,true)}}
 function commit(){var id=list[cur]&&list[cur].id;build();cur=-1;var at=list.findIndex(function(x){return x.id===id});go(at<0?0:at,true);renderOv();renderNotes()}
-$('#ovBack').onclick=closeOv;if($('#ovNotes'))$('#ovNotes').onclick=openNotes;$('#ovClose').onclick=function(){location.href='https://intro.ojo-studio.com/admin'};$('#ovReset').onclick=function(){order=null;hidden=DEFH.slice();hiddenDefault=false;store.set('known',baseIds());edits={};store.set('order',null);store.set('hidden',hidden);store.set('edits',{});store.set('edits.en',{});sbSave();commit()};
+$('#ovBack').onclick=closeOv;if($('#ovNotes'))$('#ovNotes').onclick=openNotes;$('#ovClose').onclick=toAdmin;$('#ovReset').onclick=function(){order=null;hidden=DEFH.slice();hiddenDefault=false;store.set('known',baseIds());edits={};store.set('order',null);store.set('hidden',hidden);store.set('edits',{});store.set('edits.en',{});sbSave();commit()};
 
 /* motivo visual: waves | dots | rings (tecla M alterna) */
 var MOTIFS=['waves','dots','rings'],motif=store.get('motif','waves'),mx=.5,my=.5;
@@ -382,7 +386,7 @@ $('#startPlay').addEventListener('mouseenter',function(){var v=$('#startPlay vid
 $('#startPlay').addEventListener('mouseleave',function(){var v=$('#startPlay video');if(v)try{v.pause()}catch(e){}});
 setLang(lang);
 $('#ovLang').onclick=function(){switchLang(lang==='en'?'pt':'en')};
-addEventListener('keydown',function(e){if(st.hidden||st.classList.contains('out'))return;e.stopImmediatePropagation();var k=e.key;if(k==='Enter'||k===' ')begin(lang);else if(k==='p'||k==='P')begin('pt');else if(k==='e'||k==='E')begin('en')},true);
+addEventListener('keydown',function(e){if(st.hidden||st.classList.contains('out'))return;e.stopImmediatePropagation();var k=e.key;if(k==='Escape'&&canEdit){toAdmin();return}if(k==='Enter'||k===' ')begin(lang);else if(k==='p'||k==='P')begin('pt');else if(k==='e'||k==='E')begin('en')},true);
 addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.key==='l'||e.key==='L')switchLang(lang==='en'?'pt':'en')});
 var casesP=fetch(SB_URL+'/rest/v1/deck_cases?published=eq.true&order=order_index.asc&select=*',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
 var presP=pid?fetch(SB_URL+'/rest/v1/presentations?slug=eq.'+encodeURIComponent(pid)+'&select=id,slide_texts&limit=1',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'}).then(function(r){return r.ok?r.json():[]}).catch(function(e){console.warn('[pres] load failed',e);return null}):Promise.resolve(null);

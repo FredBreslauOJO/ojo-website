@@ -1035,6 +1035,15 @@ function enterApp(email) {
   show(viewApp)
   userEmail.textContent = email
   loadProjects()
+  openTabFromHash()
+}
+
+// intro.ojo-studio.com/admin#presentations (ou #cases, #projects) abre direto na aba
+const HASH_TABS = { projects: 'projetos', presentations: 'apresentacao', cases: 'cases' }
+function openTabFromHash() {
+  const t = HASH_TABS[(location.hash || '').slice(1)]
+  const btn = t && document.querySelector(`.side__link[data-tab="${t}"]`)
+  if (btn) btn.click()
 }
 
 loginForm.onsubmit = async e => {
