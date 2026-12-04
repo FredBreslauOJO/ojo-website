@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>Painel | OJO Studio</title>
+<title>Admin | OJO Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -240,6 +240,38 @@ img{display:block;max-width:100%}
   .proj-grid{grid-template-columns:1fr}
   .grid2,.grid3{grid-template-columns:1fr}
 }
+/* ─── FORMS: language tabs, counters, uploads ─── */
+#projectForm,#caseForm{display:flex;flex-direction:column;gap:18px}
+.lang-tabs{display:flex;gap:4px;border-bottom:1px solid var(--edge);margin-top:6px}
+.lang-tab{padding:10px 16px;font:600 12px/1 var(--sans);letter-spacing:.06em;color:var(--fg2);border-bottom:2px solid transparent;margin-bottom:-1px}
+.lang-tab.on{color:var(--paper);border-color:var(--or)}
+.lang-pane{display:none;flex-direction:column;gap:18px}
+.lang-pane.on{display:flex}
+.pane-note{font:400 12px/1.5 var(--sans);color:var(--fg2)}
+.f .count{align-self:flex-end;font:500 11px/1 var(--sans);font-style:normal;color:var(--fg2);margin-top:-2px}
+.f .count.near{color:var(--or)}
+.up-row{display:flex;align-items:center;gap:10px}
+.up-row input{flex:1;min-width:0}
+.thumb{width:44px;height:44px;border-radius:var(--r-sm);background:#2a2a2d;flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font:500 10px var(--sans);color:var(--fg2)}
+.thumb:empty{background:var(--edge-s)}
+.thumb img{width:100%;height:100%;object-fit:contain}
+.media-slot,.ka-item{display:flex;flex-direction:column;gap:12px;padding-top:14px;border-top:1px solid var(--edge-s)}
+.media-slot>b,.ka-item>b{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--or)}
+/* ─── DECK CASES LIST ─── */
+.case-list{display:flex;flex-direction:column;gap:8px}
+.case-row{display:grid;grid-template-columns:20px 28px 96px 1fr auto;align-items:center;gap:16px;background:var(--panel);border:1px solid var(--edge);border-radius:var(--r);padding:12px 18px;cursor:pointer;transition:border-color .2s}
+.case-row:hover,.case-row.over{border-color:rgba(255,90,31,.4)}
+.case-row.dragging{opacity:.4}
+.case-row.off{opacity:.55}
+.case-row__grip{color:var(--fg2);cursor:grab;letter-spacing:-2px}
+.case-row__n{font:600 12px var(--sans);color:var(--or)}
+.case-row__img{width:96px;aspect-ratio:16/9;border-radius:var(--r-sm);overflow:hidden;background:var(--edge-s)}
+.case-row__img img{width:100%;height:100%;object-fit:cover}
+.case-row__name{display:flex;flex-direction:column;gap:4px;min-width:0}
+.case-row__name strong{font:400 20px/1.1 var(--serif)}
+.case-row__name small{font:400 12px var(--sans);color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.case-row__pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:760px){.case-row{grid-template-columns:20px 1fr;}.case-row__n,.case-row__img,.case-row__pills{display:none}}
 </style>
 </head>
 <body>
@@ -294,19 +326,19 @@ img{display:block;max-width:100%}
   <form class="auth-card" id="loginForm" novalidate>
     <div class="auth-logo"><svg aria-label="OJO Studio"><use href="#ojo-mark"/></svg></div>
     <div>
-      <div class="auth-title">Painel administrativo</div>
+      <div class="auth-title">Admin</div>
     </div>
     <div class="f">
       <span>E-mail</span>
       <input type="email" name="email" autocomplete="username" required placeholder="pedro@ojostudio.com">
     </div>
     <div class="f">
-      <span>Senha</span>
+      <span>Password</span>
       <input type="password" name="password" autocomplete="current-password" required>
     </div>
     <p class="form-msg" id="loginMsg"></p>
-    <button class="btn btn--or" type="submit" id="loginBtn" style="justify-content:center">Entrar</button>
-    <button class="btn-text" type="button" id="forgotBtn" style="text-align:center">Esqueci minha senha</button>
+    <button class="btn btn--or" type="submit" id="loginBtn" style="justify-content:center">Sign in</button>
+    <button class="btn-text" type="button" id="forgotBtn" style="text-align:center">Forgot password</button>
   </form>
 </section>
 
@@ -319,18 +351,22 @@ img{display:block;max-width:100%}
     <nav class="side__nav">
       <button class="side__link active" data-tab="projetos">
         <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>
-        Projetos
+        Projects
       </button>
       <button class="side__link" data-tab="apresentacao">
         <svg viewBox="0 0 24 24"><path d="M15 10l4.553-2.069A1 1 0 0 1 21 8.845v6.31a1 1 0 0 1-1.447.914L15 14M3 8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8Z"/></svg>
-        Apresentações
+        Presentations
+      </button>
+      <button class="side__link" data-tab="cases">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="7" height="14" rx="1.5"/><rect x="14" y="5" width="7" height="14" rx="1.5"/></svg>
+        Deck cases
       </button>
     </nav>
     <div class="side__foot">
-      <a href="https://ojo-studio.com" target="_blank" rel="noopener" class="side__site">Ver site ↗</a>
+      <a href="https://ojo-studio.com" target="_blank" rel="noopener" class="side__site">Open website ↗</a>
       <p class="side__build">build 507cb37</p>
       <p class="side__user" id="userEmail"></p>
-      <button class="side__logout" id="logoutBtn">Sair</button>
+      <button class="side__logout" id="logoutBtn">Sign out</button>
     </div>
   </aside>
 
@@ -341,29 +377,29 @@ img{display:block;max-width:100%}
     <section class="tab active" id="tabProjetos">
       <header class="top">
         <div>
-          <p class="top__eyebrow">Portfólio</p>
-          <h1>Projetos</h1>
-          <p class="top__muted">Gerencie os projetos exibidos no site. Arraste para reordenar.</p>
+          <p class="top__eyebrow">Website</p>
+          <h1>Portfolio projects</h1>
+          <p class="top__muted">Projects shown on the website portfolio. The Order field sets their position.</p>
         </div>
         <button class="btn btn--or" id="btnNewProject">
           <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-          Novo projeto
+          New project
         </button>
       </header>
 
       <!-- KPIs -->
       <div class="kpis" id="projectKpis">
         <div class="kpi"><span>Total</span><strong id="kTotal">-</strong></div>
-        <div class="kpi kpi--or"><span>Publicados</span><strong id="kPublished">-</strong></div>
-        <div class="kpi"><span>Em destaque</span><strong id="kFeatured">-</strong></div>
-        <div class="kpi"><span>Rascunhos</span><strong id="kDraft">-</strong></div>
+        <div class="kpi kpi--or"><span>Published</span><strong id="kPublished">-</strong></div>
+        <div class="kpi"><span>Featured</span><strong id="kFeatured">-</strong></div>
+        <div class="kpi"><span>Drafts</span><strong id="kDraft">-</strong></div>
       </div>
 
       <!-- Project grid -->
       <div class="proj-grid" id="projectGrid"></div>
       <div class="empty-state view--gone" id="projectsEmpty">
         <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>
-        <p>Nenhum projeto cadastrado ainda.<br>Clique em "Novo projeto" para começar.</p>
+        <p>No projects yet.<br>Click "New project" to add one.</p>
       </div>
     </section>
 
@@ -371,13 +407,13 @@ img{display:block;max-width:100%}
     <section class="tab" id="tabApresentacao">
       <header class="top">
         <div>
-          <p class="top__eyebrow">Comercial</p>
-          <h1>Apresentações</h1>
-          <p class="top__muted">Gerencie e personalize as apresentações comerciais.</p>
+          <p class="top__eyebrow">Sales deck</p>
+          <h1>Presentations</h1>
+          <p class="top__muted">One link per client. Fields here fill the deck; type them in the language of the meeting.</p>
         </div>
         <button class="btn btn--or" id="btnNewPres">
           <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-          Nova apresentação
+          New presentation
         </button>
       </header>
 
@@ -385,7 +421,27 @@ img{display:block;max-width:100%}
       <div class="pres-grid" id="presGrid"></div>
       <div class="empty-state view--gone" id="presEmpty">
         <svg viewBox="0 0 24 24"><path d="M15 10l4.553-2.069A1 1 0 0 1 21 8.845v6.31a1 1 0 0 1-1.447.914L15 14M3 8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8Z"/></svg>
-        <p>Nenhuma apresentação encontrada.</p>
+        <p>No presentations yet.</p>
+      </div>
+    </section>
+
+    <!-- ===== TAB: DECK CASES ===== -->
+    <section class="tab" id="tabCases">
+      <header class="top">
+        <div>
+          <p class="top__eyebrow">Sales deck</p>
+          <h1>Deck cases</h1>
+          <p class="top__muted">Cases shown in the sales presentation. Separate from the website portfolio. Drag to reorder.</p>
+        </div>
+        <button class="btn btn--or" id="btnNewCase">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          New case
+        </button>
+      </header>
+      <div class="case-list" id="caseList"></div>
+      <div class="empty-state view--gone" id="casesEmpty">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>
+        <p>No deck cases yet.<br>If you have not run the deck cases SQL in Supabase, run it first.</p>
       </div>
     </section>
 
@@ -398,10 +454,10 @@ img{display:block;max-width:100%}
   <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="pdTitle">
     <header class="drawer__head">
       <div>
-        <p class="top__eyebrow">Projeto</p>
-        <h2 id="pdTitle">Novo projeto</h2>
+        <p class="top__eyebrow">Portfolio project</p>
+        <h2 id="pdTitle">New project</h2>
       </div>
-      <button class="icon-btn" data-close aria-label="Fechar">
+      <button class="icon-btn" data-close aria-label="Close">
         <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </header>
@@ -409,91 +465,105 @@ img{display:block;max-width:100%}
     <div class="drawer__body">
       <form id="projectForm" novalidate>
 
-        <div class="grid2" style="margin-bottom:16px">
+        <div class="grid2">
           <div class="f">
-            <span>Cliente *</span>
-            <input name="client" maxlength="80" required placeholder="BMW Group">
-          </div>
-          <div class="f">
-            <span>Categoria</span>
-            <input name="category" maxlength="60" placeholder="Branding">
-          </div>
-        </div>
-
-        <div class="grid2" style="margin-bottom:16px">
-          <div class="f">
-            <span>Título *</span>
-            <input name="title" maxlength="120" required placeholder="BMW — Identidade global 2024">
+            <span>Client</span>
+            <input name="client" maxlength="80" placeholder="Plane Aviation Group">
           </div>
           <div class="f">
             <span>Slug *</span>
-            <input name="slug" maxlength="80" required placeholder="bmw-identidade-2024" id="slugInput">
-            <small>URL do case. Letras minúsculas, hífens.</small>
+            <input name="slug" maxlength="80" required placeholder="plane-aviation-brasil" id="slugInput">
+            <small>Project URL. Lowercase letters, numbers and hyphens.</small>
           </div>
         </div>
 
-        <div class="grid2" style="margin-bottom:16px">
+        <div class="grid2">
           <div class="f">
-            <span>Ano</span>
+            <span>Categories</span>
+            <input name="category" maxlength="160" placeholder="Branding, Brand Architecture">
+            <small>Separate with commas.</small>
+          </div>
+          <div class="f">
+            <span>Tags</span>
+            <input name="tags" maxlength="200" placeholder="aviation, luxury">
+            <small>Separate with commas. Used for search.</small>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="f">
+            <span>Year</span>
             <input name="year" type="number" min="2000" max="2099" placeholder="2024">
           </div>
           <div class="f">
-            <span>Ordem</span>
+            <span>Order</span>
             <input name="order_index" type="number" min="0" placeholder="0">
-            <small>Menor número aparece primeiro.</small>
+            <small>Lower numbers appear first.</small>
           </div>
         </div>
 
-        <div class="f" style="margin-bottom:16px">
-          <span>Descrição PT-BR</span>
-          <textarea name="locale_pt" rows="3" maxlength="600" placeholder="Descreva o projeto em português..."></textarea>
+        <div class="lang-tabs" data-scope="proj">
+          <button type="button" class="lang-tab on" data-l="pt">Portuguese</button>
+          <button type="button" class="lang-tab" data-l="en">English</button>
         </div>
-
-        <div class="f" style="margin-bottom:16px">
-          <span>Descrição EN</span>
-          <textarea name="locale_en" rows="3" maxlength="600" placeholder="Describe the project in English..."></textarea>
+        <div class="lang-pane on" data-scope="proj" data-l="pt">
+          <div class="f"><span>Title (PT) *</span><input name="pt_title" maxlength="120" required placeholder="Plane Aviation Brasil"></div>
+          <div class="f"><span>Excerpt (PT)</span><textarea name="pt_excerpt" rows="2" maxlength="220" data-count placeholder="One sentence shown on the portfolio."></textarea></div>
+          <div class="f"><span>Description (PT)</span><textarea name="pt_description" rows="7" maxlength="3000" data-count placeholder="Full project text."></textarea></div>
+        </div>
+        <div class="lang-pane" data-scope="proj" data-l="en">
+          <small class="pane-note">Empty fields use the Portuguese text.</small>
+          <div class="f"><span>Title (EN)</span><input name="en_title" maxlength="120"></div>
+          <div class="f"><span>Excerpt (EN)</span><textarea name="en_excerpt" rows="2" maxlength="220" data-count></textarea></div>
+          <div class="f"><span>Description (EN)</span><textarea name="en_description" rows="7" maxlength="3000" data-count></textarea></div>
         </div>
 
         <!-- Cover image -->
-        <fieldset class="group" style="margin-bottom:16px">
-          <legend>Imagem de capa</legend>
+        <fieldset class="group">
+          <legend>Cover image</legend>
           <div class="drop" id="drop">
             <input type="file" id="imageFile" accept="image/*" hidden>
             <div class="drop__empty" id="dropEmpty">
               <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>
-              <strong>Arraste ou clique para enviar</strong>
-              <span>JPEG, PNG, WebP. Ideal 1600 x 900.</span>
+              <strong>Drag here or click to upload</strong>
+              <span>JPEG, PNG or WebP. Ideal size 1600 x 900.</span>
             </div>
             <div class="drop__img view--gone" id="dropImg">
               <img id="dropPreview" alt="">
               <div class="drop__bar">
                 <span id="imgInfo"></span>
-                <button type="button" class="btn-text" id="imgChange">Trocar</button>
-                <button type="button" class="btn-text btn-text--danger" id="imgRemove">Remover</button>
+                <button type="button" class="btn-text" id="imgChange">Replace</button>
+                <button type="button" class="btn-text btn-text--danger" id="imgRemove">Remove</button>
               </div>
             </div>
             <div class="drop__busy view--gone" id="dropBusy">
-              <div class="loader loader--sm"></div>Enviando imagem...
+              <div class="loader loader--sm"></div>Uploading image...
             </div>
           </div>
           <div class="f">
-            <span>Ou cole uma URL</span>
+            <span>Or paste a URL</span>
             <input name="cover_image" type="url" placeholder="https://...">
-            <small>Se você enviou uma imagem acima, este campo é preenchido automaticamente.</small>
+            <small>Filled in automatically when you upload an image above.</small>
           </div>
         </fieldset>
 
+        <div class="f">
+          <span>Gallery images</span>
+          <textarea name="images" rows="4" placeholder="https://...&#10;https://..."></textarea>
+          <small>One URL per line, in display order.</small>
+        </div>
+
         <!-- Toggles -->
-        <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:16px">
+        <div style="display:flex;flex-direction:column;gap:14px">
           <label class="switch">
             <input type="checkbox" name="published" checked>
             <span class="switch__ui"></span>
-            <span><strong>Publicado</strong><small>Aparece no site.</small></span>
+            <span><strong>Published</strong><small>Shown on the website.</small></span>
           </label>
           <label class="switch">
             <input type="checkbox" name="featured">
             <span class="switch__ui"></span>
-            <span><strong>Destaque</strong><small>Exibido com prioridade na homepage.</small></span>
+            <span><strong>Featured</strong><small>Shown first on the homepage.</small></span>
           </label>
         </div>
 
@@ -502,10 +572,10 @@ img{display:block;max-width:100%}
     </div>
 
     <footer class="drawer__foot">
-      <button class="btn btn--danger" id="pdDelete" type="button" style="visibility:hidden">Excluir projeto</button>
+      <button class="btn btn--danger" id="pdDelete" type="button" style="visibility:hidden">Delete project</button>
       <div class="drawer__foot-r">
-        <button class="btn btn--ghost" type="button" data-close>Cancelar</button>
-        <button class="btn btn--or" type="submit" form="projectForm" id="pdSave">Salvar projeto</button>
+        <button class="btn btn--ghost" type="button" data-close>Cancel</button>
+        <button class="btn btn--or" type="submit" form="projectForm" id="pdSave">Save project</button>
       </div>
     </footer>
   </aside>
@@ -517,10 +587,10 @@ img{display:block;max-width:100%}
   <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="presDrawerTitle">
     <header class="drawer__head">
       <div>
-        <p class="top__eyebrow">Apresentação</p>
-        <h2 id="presDrawerTitle">Nova apresentação</h2>
+        <p class="top__eyebrow">Presentation</p>
+        <h2 id="presDrawerTitle">New presentation</h2>
       </div>
-      <button class="icon-btn" data-close-pres aria-label="Fechar">
+      <button class="icon-btn" data-close-pres aria-label="Close">
         <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </header>
@@ -529,8 +599,8 @@ img{display:block;max-width:100%}
       <form id="presForm" novalidate>
 
         <div class="f" style="margin-bottom:16px">
-          <span>Nome da apresentação *</span>
-          <input name="pres_name" maxlength="120" required placeholder="Ex: Proposta BMW Group">
+          <span>Presentation name *</span>
+          <input name="pres_name" maxlength="120" required placeholder="BMW Group proposal">
         </div>
 
         <div class="f" style="margin-bottom:16px">
@@ -542,92 +612,92 @@ img{display:block;max-width:100%}
         </div>
 
         <div class="drawer-section" style="margin-bottom:8px">
-          <p class="top__eyebrow" style="margin-bottom:6px">1 · Capa</p>
-          <small style="color:var(--fg3,rgba(255,255,255,.4));display:block;margin-bottom:12px">Momento da marca: uma linha sobre um momento concreto. Fica oculta se estiver vazia.</small>
+          <p class="top__eyebrow" style="margin-bottom:6px">1 · Cover</p>
+          <small style="color:var(--fg3,rgba(255,255,255,.4));display:block;margin-bottom:12px">Brand moment: one line about a concrete moment. Hidden when empty.</small>
           <div class="grid2" style="margin-bottom:16px">
             <div class="f">
-              <span>Cliente</span>
-              <input name="cover_client" maxlength="80" placeholder="Nome do cliente">
+              <span>Client</span>
+              <input name="cover_client" maxlength="80" placeholder="Client name">
             </div>
             <div class="f">
-              <span>Data</span>
+              <span>Date</span>
               <input name="cover_date" maxlength="20" placeholder="26 · 11 · 26">
             </div>
           </div>
           <div class="f" style="margin-bottom:16px">
-              <span>Momento da marca</span>
+              <span>Brand moment</span>
               <input name="cover_moment" maxlength="160" placeholder="Como fazer da feira X um momento que o público lembre?">
           </div>
         </div>
 
         <div class="drawer-section" style="margin-bottom:8px">
-          <p class="top__eyebrow" style="margin-bottom:6px">4 · Público · Momento · Reação</p>
-          <small style="color:var(--fg3,rgba(255,255,255,.4));display:block;margin-bottom:12px">Opcional. Também dá para preencher ao vivo, clicando na linha do slide.</small>
+          <p class="top__eyebrow" style="margin-bottom:6px">4 · Audience · Moment · Reaction</p>
+          <small style="color:var(--fg3,rgba(255,255,255,.4));display:block;margin-bottom:12px">Optional. Can also be filled in live by clicking the line on the slide.</small>
           <div class="grid2" style="margin-bottom:16px">
             <div class="f">
-              <span>Público</span>
+              <span>Audience</span>
               <input name="pmr_publico" maxlength="120" placeholder="Compradores de feira">
             </div>
             <div class="f">
-              <span>Momento</span>
+              <span>Moment</span>
               <input name="pmr_momento" maxlength="120" placeholder="Feira X, em março">
             </div>
           </div>
           <div class="f" style="margin-bottom:16px">
-              <span>Reação esperada</span>
+              <span>Expected reaction</span>
               <input name="pmr_reacao" maxlength="160" placeholder="Parem no estande e peçam uma demonstração">
           </div>
         </div>
 
         <div class="drawer-section" style="margin-bottom:8px">
-          <p class="top__eyebrow" style="margin-bottom:6px">7 · Como dá para começar</p>
-          <small style="color:var(--fg3,rgba(255,255,255,.4));display:block;margin-bottom:12px">A entrada em destaque aparece com a indicação “Por onde sugerimos começar”. Investimento e “Faz sentido quando” só aparecem se preenchidos.</small>
+          <p class="top__eyebrow" style="margin-bottom:6px">7 · Ways to start</p>
+          <small style="color:var(--fg3,rgba(255,255,255,.4));display:block;margin-bottom:12px">The highlighted option is marked “Where we suggest starting”. Investment and “Makes sense when” only appear when filled in.</small>
           <div class="f" style="margin-bottom:16px">
-              <span>Entrada em destaque</span>
-              <select name="conversa_focus"><option value="">Nenhuma</option><option value="diagnostico">Diagnóstico</option><option value="projeto">Projeto</option><option value="parceria">Parceria</option></select>
+              <span>Highlighted option</span>
+              <select name="conversa_focus"><option value="">None</option><option value="diagnostico">Diagnosis</option><option value="projeto">Project</option><option value="parceria">Partnership</option></select>
           </div>
           <div class="grid2" style="margin-bottom:16px">
             <div class="f">
-              <span>Investimento (opcional)</span>
+              <span>Investment (optional)</span>
               <input name="conversa_invest" maxlength="120" placeholder="Investimento: R$ 80.000">
             </div>
             <div class="f">
-              <span>Faz sentido quando (opcional)</span>
+              <span>Makes sense when (optional)</span>
               <input name="conversa_when" maxlength="200" placeholder="Faz sentido quando: ...">
             </div>
           </div>
         </div>
 
         <div class="drawer-section" style="margin-bottom:8px">
-          <p class="top__eyebrow" style="margin-bottom:6px">8 · Próximo passo</p>
-          <small style="color:var(--fg3,rgba(255,255,255,.4));display:block;margin-bottom:12px">Opcional. Também dá para preencher ao vivo, clicando na linha do slide.</small>
+          <p class="top__eyebrow" style="margin-bottom:6px">8 · Next step</p>
+          <small style="color:var(--fg3,rgba(255,255,255,.4));display:block;margin-bottom:12px">Optional. Can also be filled in live by clicking the line on the slide.</small>
           <div class="grid2" style="margin-bottom:16px">
             <div class="f">
-              <span>Ação</span>
+              <span>Action</span>
               <input name="proximo_acao" maxlength="120" placeholder="Workshop de diagnóstico">
             </div>
             <div class="f">
-              <span>Responsável</span>
+              <span>Owner</span>
               <input name="proximo_resp" maxlength="80" placeholder="Fred e Ana">
             </div>
           </div>
           <div class="grid2" style="margin-bottom:16px">
             <div class="f">
-              <span>Data</span>
+              <span>Date</span>
               <input name="proximo_data" maxlength="40" placeholder="12 · 12">
             </div>
             <div class="f">
-              <span>Contato</span>
+              <span>Contact</span>
               <input name="proximo_contact" maxlength="120" placeholder="fred@ojo-studio.com   |   ojo-studio.com">
             </div>
           </div>
         </div>
 
         <div class="drawer-section" style="margin-bottom:8px">
-          <p class="top__eyebrow" style="margin-bottom:6px">Apoio · Processo</p>
-          <small style="color:var(--fg3,rgba(255,255,255,.4));display:block;margin-bottom:12px">Rodapé do slide de processo (oculto por padrão).</small>
+          <p class="top__eyebrow" style="margin-bottom:6px">Support · Process</p>
+          <small style="color:var(--fg3,rgba(255,255,255,.4));display:block;margin-bottom:12px">Footer of the process slide (hidden by default).</small>
           <div class="f" style="margin-bottom:16px">
-              <span>Rodapé / prazos</span>
+              <span>Footer / timing</span>
               <input name="processo_foot" maxlength="200" placeholder="4 semanas no total">
           </div>
         </div>
@@ -637,12 +707,53 @@ img{display:block;max-width:100%}
     </div>
 
     <footer class="drawer__foot">
-      <button class="btn btn--danger btn--ghost" type="button" id="presDelete" style="margin-right:auto">Excluir</button>
-      <button class="btn btn--ghost" type="button" data-close-pres>Cancelar</button>
-      <button class="btn btn--or" type="submit" form="presForm" id="presSave">Salvar</button>
+      <button class="btn btn--danger btn--ghost" type="button" id="presDelete" style="margin-right:auto">Delete</button>
+      <button class="btn btn--ghost" type="button" data-close-pres>Cancel</button>
+      <button class="btn btn--or" type="submit" form="presForm" id="presSave">Save</button>
     </footer>
   </aside>
 </div>
+
+<!-- DRAWER: DECK CASE -->
+<div class="drawer wide view--gone" id="caseDrawer">
+  <div class="drawer__backdrop" data-close-case></div>
+  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cdTitle">
+    <header class="drawer__head">
+      <div>
+        <p class="top__eyebrow">Deck case</p>
+        <h2 id="cdTitle">New case</h2>
+      </div>
+      <button class="icon-btn" data-close-case aria-label="Close">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="drawer__body">
+      <form id="caseForm" novalidate>
+        <div class="grid2"><div class="f"><span>Case name *</span><input name="g_name" maxlength="40" data-count placeholder="Siemens" required><small>Also used as the Key aspects title.</small></div><div class="f"><span>Slug *</span><input name="g_slug" id="caseSlug" maxlength="40" required placeholder="siemens"><small id="caseSlugNote">Internal id. Lowercase letters, numbers and hyphens. Cannot be changed later.</small></div></div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <label class="switch"><input type="checkbox" name="g_published" checked><span class="switch__ui"></span><span><strong>Available in the deck</strong><small>When off, the case is removed from every presentation.</small></span></label>
+          <label class="switch"><input type="checkbox" name="g_default_visible"><span class="switch__ui"></span><span><strong>Visible by default</strong><small>New presentations show it. Each presentation can still show or hide it in the slides menu.</small></span></label>
+        </div>
+        <fieldset class="group"><legend>Logo and awards</legend>
+          <div class="grid2"><div class="f"><span>Logo (white, transparent background)</span><div class="up-row"><span class="thumb" data-thumb="g_logo"></span><input name="g_logo" placeholder="URL or upload"><button type="button" class="btn-text" data-up="g_logo" data-accept="image/*">Upload</button></div></div><div class="f"><span>Logo height (px)</span><input name="g_logo_h" type="number" min="12" max="80" placeholder="36"><small>Default 36. Use less for wide logos.</small></div></div>
+          <div class="f"><span>Award badge (rectangular, optional)</span><div class="up-row"><span class="thumb" data-thumb="g_badge"></span><input name="g_badge" placeholder="URL or upload"><button type="button" class="btn-text" data-up="g_badge" data-accept="image/*">Upload</button></div></div><div class="grid2"><div class="f"><span>Round badge 1 (optional)</span><div class="up-row"><span class="thumb" data-thumb="g_rb1"></span><input name="g_rb1" placeholder="URL or upload"><button type="button" class="btn-text" data-up="g_rb1" data-accept="image/*">Upload</button></div></div><div class="f"><span>Round badge 2 (optional)</span><div class="up-row"><span class="thumb" data-thumb="g_rb2"></span><input name="g_rb2" placeholder="URL or upload"><button type="button" class="btn-text" data-up="g_rb2" data-accept="image/*">Upload</button></div></div></div>
+        </fieldset>
+        <fieldset class="group"><legend>Media</legend><small class="pane-note">Three slots, left to right. Images and posters 16:9, around 1280 x 720 WebP.</small><div class="media-slot"><b>Media 1</b><div class="f"><span>Image or video poster</span><div class="up-row"><span class="thumb" data-thumb="m1_img"></span><input name="m1_img" placeholder="URL or upload"><button type="button" class="btn-text" data-up="m1_img" data-accept="image/*">Upload</button></div></div><div class="f"><span>Video (optional)</span><div class="up-row"><span class="thumb" data-thumb="m1_video"></span><input name="m1_video" placeholder="URL or upload"><button type="button" class="btn-text" data-up="m1_video" data-accept="video/mp4,video/webm">Upload</button></div><small>MP4 or WebM, muted loop. Max 50 MB.</small></div></div><div class="media-slot"><b>Media 2</b><div class="f"><span>Image or video poster</span><div class="up-row"><span class="thumb" data-thumb="m2_img"></span><input name="m2_img" placeholder="URL or upload"><button type="button" class="btn-text" data-up="m2_img" data-accept="image/*">Upload</button></div></div><div class="f"><span>Video (optional)</span><div class="up-row"><span class="thumb" data-thumb="m2_video"></span><input name="m2_video" placeholder="URL or upload"><button type="button" class="btn-text" data-up="m2_video" data-accept="video/mp4,video/webm">Upload</button></div><small>MP4 or WebM, muted loop. Max 50 MB.</small></div></div><div class="media-slot"><b>Media 3</b><div class="f"><span>Image or video poster</span><div class="up-row"><span class="thumb" data-thumb="m3_img"></span><input name="m3_img" placeholder="URL or upload"><button type="button" class="btn-text" data-up="m3_img" data-accept="image/*">Upload</button></div></div><div class="f"><span>Video (optional)</span><div class="up-row"><span class="thumb" data-thumb="m3_video"></span><input name="m3_video" placeholder="URL or upload"><button type="button" class="btn-text" data-up="m3_video" data-accept="video/mp4,video/webm">Upload</button></div><small>MP4 or WebM, muted loop. Max 50 MB.</small></div></div></fieldset>
+        <div class="lang-tabs" data-scope="case"><button type="button" class="lang-tab on" data-l="pt">Portuguese</button><button type="button" class="lang-tab" data-l="en">English</button></div>
+        <div class="lang-pane on" data-scope="case" data-l="pt"><div class="f"><span>Tags line</span><input name="pt_tags" maxlength="60" data-count placeholder="Tecnologia | Experiência imersiva | IA"><small>Small line under the name. Use | between items.</small></div><div class="f"><span>The challenge</span><textarea name="pt_a" rows="3" maxlength="190" data-count></textarea></div><div class="f"><span>The idea</span><textarea name="pt_b" rows="3" maxlength="190" data-count></textarea></div><div class="f"><span>The evidence</span><textarea name="pt_c" rows="3" maxlength="190" data-count></textarea></div><div class="grid2"><div class="f"><span>Highlight number (optional)</span><input name="pt_stat_n" maxlength="12" data-count placeholder="+40%"></div><div class="f"><span>Highlight label</span><input name="pt_stat_l" maxlength="40" data-count placeholder="de engajamento"></div></div><fieldset class="group"><legend>Key aspects slide</legend><small class="pane-note">Fill at least one aspect to add a Key aspects slide right after this case. It takes the case name and moves and hides together with it.</small><div class="ka-item"><b>01</b><div class="f"><span>Aspect title</span><input name="pt_k1_t" maxlength="44" data-count></div><div class="f"><span>Aspect text</span><textarea name="pt_k1_d" rows="3" maxlength="200" data-count></textarea></div></div><div class="ka-item"><b>02</b><div class="f"><span>Aspect title</span><input name="pt_k2_t" maxlength="44" data-count></div><div class="f"><span>Aspect text</span><textarea name="pt_k2_d" rows="3" maxlength="200" data-count></textarea></div></div><div class="ka-item"><b>03</b><div class="f"><span>Aspect title</span><input name="pt_k3_t" maxlength="44" data-count></div><div class="f"><span>Aspect text</span><textarea name="pt_k3_d" rows="3" maxlength="200" data-count></textarea></div></div><div class="f"><span>Closing line</span><textarea name="pt_foot" rows="2" maxlength="110" data-count></textarea></div></fieldset><fieldset class="group"><legend>Speaker notes</legend><div class="f"><span>When to use it</span><input name="pt_when" maxlength="90" data-count></div><div class="f"><span>What to say</span><textarea name="pt_talk" rows="4" maxlength="420" data-count></textarea></div></fieldset></div><div class="lang-pane" data-scope="case" data-l="en"><small class="pane-note">Empty fields use the Portuguese text.</small><div class="f"><span>Tags line</span><input name="en_tags" maxlength="60" data-count><small>Small line under the name. Use | between items.</small></div><div class="f"><span>The challenge</span><textarea name="en_a" rows="3" maxlength="190" data-count></textarea></div><div class="f"><span>The idea</span><textarea name="en_b" rows="3" maxlength="190" data-count></textarea></div><div class="f"><span>The evidence</span><textarea name="en_c" rows="3" maxlength="190" data-count></textarea></div><div class="grid2"><div class="f"><span>Highlight number (optional)</span><input name="en_stat_n" maxlength="12" data-count></div><div class="f"><span>Highlight label</span><input name="en_stat_l" maxlength="40" data-count></div></div><fieldset class="group"><legend>Key aspects slide</legend><small class="pane-note">Translations of the Portuguese aspects, in the same order.</small><div class="ka-item"><b>01</b><div class="f"><span>Aspect title</span><input name="en_k1_t" maxlength="44" data-count></div><div class="f"><span>Aspect text</span><textarea name="en_k1_d" rows="3" maxlength="200" data-count></textarea></div></div><div class="ka-item"><b>02</b><div class="f"><span>Aspect title</span><input name="en_k2_t" maxlength="44" data-count></div><div class="f"><span>Aspect text</span><textarea name="en_k2_d" rows="3" maxlength="200" data-count></textarea></div></div><div class="ka-item"><b>03</b><div class="f"><span>Aspect title</span><input name="en_k3_t" maxlength="44" data-count></div><div class="f"><span>Aspect text</span><textarea name="en_k3_d" rows="3" maxlength="200" data-count></textarea></div></div><div class="f"><span>Closing line</span><textarea name="en_foot" rows="2" maxlength="110" data-count></textarea></div></fieldset><fieldset class="group"><legend>Speaker notes</legend><div class="f"><span>When to use it</span><input name="en_when" maxlength="90" data-count></div><div class="f"><span>What to say</span><textarea name="en_talk" rows="4" maxlength="420" data-count></textarea></div></fieldset></div>
+        <p class="form-msg-inline" id="cdMsg"></p>
+      </form>
+    </div>
+    <footer class="drawer__foot">
+      <button class="btn btn--danger" id="cdDelete" type="button" style="visibility:hidden">Delete case</button>
+      <div class="drawer__foot-r">
+        <button class="btn btn--ghost" type="button" data-close-case>Cancel</button>
+        <button class="btn btn--or" type="submit" form="caseForm" id="cdSave">Save case</button>
+      </div>
+    </footer>
+  </aside>
+</div>
+<input type="file" id="caseFile" hidden>
 
 <!-- CONFIRM -->
 <div class="confirm view--gone" id="confirm">
@@ -650,8 +761,8 @@ img{display:block;max-width:100%}
     <h3 id="confirmTitle"></h3>
     <p id="confirmText"></p>
     <div class="confirm__actions">
-      <button class="btn btn--ghost" id="confirmNo">Cancelar</button>
-      <button class="btn btn--danger" id="confirmYes">Excluir</button>
+      <button class="btn btn--ghost" id="confirmNo">Cancel</button>
+      <button class="btn btn--danger" id="confirmYes">Delete</button>
     </div>
   </div>
 </div>
@@ -694,7 +805,7 @@ class SupaClient {
       body: JSON.stringify({ email, password })
     })
     const data = await r.json()
-    if (!r.ok) throw new Error(data.error_description || data.message || 'Erro ao entrar')
+    if (!r.ok) throw new Error(data.error_description || data.message || 'Could not sign in')
     this._session = data
     this._accessToken = data.access_token
     this._saveSession(data)
@@ -739,7 +850,7 @@ class SupaClient {
     })
     if (!r.ok) {
       const d = await r.json()
-      throw new Error(d.error_description || d.message || 'Erro')
+      throw new Error(d.error_description || d.message || 'Error')
     }
   }
 
@@ -760,7 +871,7 @@ class SupaClient {
     if (eq) Object.entries(eq).forEach(([k,v]) => u += `&${k}=eq.${encodeURIComponent(v)}`)
     if (limit) u += `&limit=${limit}`
     const r = await fetch(u, { headers: { ...this.headers, 'Prefer': 'return=representation' } })
-    if (!r.ok) { const d = await r.json(); throw new Error(d.message || 'Erro ao buscar dados') }
+    if (!r.ok) { const d = await r.json(); throw new Error(d.message || 'Could not load data') }
     return r.json()
   }
 
@@ -770,7 +881,7 @@ class SupaClient {
       headers: { ...this.headers, 'Prefer': 'return=representation' },
       body: JSON.stringify(body)
     })
-    if (!r.ok) { const d = await r.json(); throw new Error(d.message || d.details || 'Erro ao criar') }
+    if (!r.ok) { const d = await r.json(); throw new Error(d.message || d.details || 'Could not create') }
     const data = await r.json()
     return Array.isArray(data) ? data[0] : data
   }
@@ -781,11 +892,11 @@ class SupaClient {
       headers: { ...this.headers, 'Prefer': 'return=representation' },
       body: JSON.stringify(body)
     })
-    if (!r.ok) { const d = await r.json(); throw new Error(d.message || d.details || 'Erro ao salvar') }
+    if (!r.ok) { const d = await r.json(); throw new Error(d.message || d.details || 'Could not save') }
     const data = await r.json()
     // Quando o RLS bloqueia um UPDATE, o Supabase não dá erro: só atualiza zero linhas.
     if (Array.isArray(data) && data.length === 0) {
-      throw new Error('O Supabase não gravou a alteração (sem permissão de edição nesta tabela).')
+      throw new Error('Supabase did not save the change (no edit permission on this table).')
     }
     return Array.isArray(data) ? data[0] : data
   }
@@ -793,9 +904,11 @@ class SupaClient {
   async remove(table, id) {
     const r = await fetch(`${this.url}/rest/v1/${table}?id=eq.${id}`, {
       method: 'DELETE',
-      headers: this.headers
+      headers: { ...this.headers, 'Prefer': 'return=representation' }
     })
-    if (!r.ok) { const d = await r.json(); throw new Error(d.message || 'Erro ao excluir') }
+    if (!r.ok) { const d = await r.json(); throw new Error(d.message || 'Could not delete') }
+    const data = await r.json()
+    if (Array.isArray(data) && data.length === 0) throw new Error('Supabase did not delete it (no delete permission on this table).')
   }
 
   // ── STORAGE ───────────────────────────────────────────────
@@ -812,7 +925,7 @@ class SupaClient {
     })
     if (!r.ok) {
       const d = await r.json()
-      throw new Error(d.message || d.error || 'Erro ao enviar imagem')
+      throw new Error(d.message || d.error || 'Could not upload the file')
     }
     return `${this.url}/storage/v1/object/public/${bucket}/${path}`
   }
@@ -928,31 +1041,31 @@ loginForm.onsubmit = async e => {
   e.preventDefault()
   const fd = new FormData(loginForm)
   loginMsg.textContent = ''
-  loginBtn.textContent = 'Entrando...'
+  loginBtn.textContent = 'Signing in...'
   loginBtn.disabled = true
   try {
     const session = await sb.signIn(fd.get('email'), fd.get('password'))
     enterApp(session.user?.email || fd.get('email'))
   } catch (err) {
     loginMsg.textContent = err.message
-    loginBtn.textContent = 'Entrar'
+    loginBtn.textContent = 'Sign in'
     loginBtn.disabled = false
   }
 }
 
 forgotBtn.onclick = async () => {
   const email = loginForm.querySelector('[name=email]').value.trim()
-  if (!email) { loginMsg.textContent = 'Digite seu e-mail primeiro.'; return }
-  forgotBtn.textContent = 'Enviando...'
+  if (!email) { loginMsg.textContent = 'Type your e-mail first.'; return }
+  forgotBtn.textContent = 'Sending...'
   forgotBtn.disabled = true
   try {
     await sb.forgotPassword(email)
     loginMsg.textContent = ''
-    showToast('Link de recuperação enviado!')
+    showToast('Recovery link sent.')
   } catch (err) {
     loginMsg.textContent = err.message
   } finally {
-    forgotBtn.textContent = 'Esqueci minha senha'
+    forgotBtn.textContent = 'Forgot password'
     forgotBtn.disabled = false
   }
 }
@@ -972,7 +1085,7 @@ async function loadProjects() {
     projects = await sb.select('projects', { order: 'order_index.asc,created_at.asc' })
     renderProjects()
   } catch (err) {
-    showToast('Erro ao carregar projetos: ' + err.message, true)
+    showToast('Could not load projects: ' + err.message, true)
     // Show empty state to allow creating
     renderProjects()
   }
@@ -1004,14 +1117,14 @@ function renderProjects() {
           : `<div class="cover-fallback">${escHtml((p.client||p.title||'?').charAt(0))}</div>`
         }
         <div class="proj-card__status">
-          ${p.published ? '<span class="proj-card__pill proj-card__pill--on">Publicado</span>' : '<span class="proj-card__pill proj-card__pill--off">Rascunho</span>'}
-          ${p.featured  ? '<span class="proj-card__pill proj-card__pill--feat">Destaque</span>' : ''}
+          ${p.published ? '<span class="proj-card__pill proj-card__pill--on">Published</span>' : '<span class="proj-card__pill proj-card__pill--off">Draft</span>'}
+          ${p.featured  ? '<span class="proj-card__pill proj-card__pill--feat">Featured</span>' : ''}
         </div>
         <div class="proj-card__order">${p.order_index ?? i}</div>
       </div>
       <div class="proj-card__body">
-        <div class="proj-card__cat">${escHtml(p.category || 'Sem categoria')}</div>
-        <div class="proj-card__title">${escHtml(p.title || 'Sem título')}</div>
+        <div class="proj-card__cat">${escHtml((Array.isArray(p.category) ? p.category.join(', ') : p.category) || 'No category')}</div>
+        <div class="proj-card__title">${escHtml(p.title || 'Untitled')}</div>
         <div class="proj-card__meta">${escHtml(p.client || '')}${p.year ? ' · ' + p.year : ''}</div>
       </div>
     </div>
@@ -1046,18 +1159,26 @@ function openProjectDrawer(id) {
   if (editingId) {
     const p = projects.find(x => x.id == editingId)
     if (!p) return
-    pdTitle.textContent = p.title || 'Editar projeto'
+    pdTitle.textContent = p.title || 'Edit project'
     pdDelete.style.visibility = 'visible'
 
     // Fill form
+    const lp = asObj(p.locale_pt), le = asObj(p.locale_en)
     setField('client',      p.client)
-    setField('title',       p.title)
     setField('slug',        p.slug)
-    setField('category',    p.category)
+    // older saves stored "[object Object]" by mistake: show those as empty so the next save fixes them
+    const clean = v => (v == null || String(v) === '[object Object]') ? '' : v
+    setField('category',    Array.isArray(p.category) ? p.category.join(', ') : clean(p.category))
+    setField('tags',        Array.isArray(p.tags) ? p.tags.join(', ') : clean(p.tags))
     setField('year',        p.year)
     setField('order_index', p.order_index)
-    setField('locale_pt',   p.locale_pt)
-    setField('locale_en',   p.locale_en)
+    setField('pt_title',       lp.title ?? p.title)
+    setField('pt_excerpt',     lp.excerpt ?? p.excerpt)
+    setField('pt_description', lp.description ?? p.description)
+    setField('en_title',       le.title)
+    setField('en_excerpt',     le.excerpt)
+    setField('en_description', le.description)
+    setField('images',      Array.isArray(p.images) ? p.images.join('\n') : '')
     setField('cover_image', p.cover_image)
     setCheck('published', p.published)
     setCheck('featured',  p.featured)
@@ -1069,7 +1190,7 @@ function openProjectDrawer(id) {
       show(dropImg)
     }
   } else {
-    pdTitle.textContent = 'Novo projeto'
+    pdTitle.textContent = 'New project'
     pdDelete.style.visibility = 'hidden'
     setCheck('published', true)
     setCheck('featured', false)
@@ -1078,6 +1199,8 @@ function openProjectDrawer(id) {
     setField('order_index', maxOrder + 1)
   }
 
+  setLangTab('proj', 'pt')
+  refreshCounts(projectForm)
   show(projectDrawer)
   document.body.style.overflow = 'hidden'
 }
@@ -1101,7 +1224,7 @@ projectDrawer.querySelectorAll('[data-close]').forEach(el => el.onclick = closeD
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { hide(confirm); closeDrawer() } })
 
 /* ─── SLUG AUTO-GENERATE ─────────────────────────────────────── */
-projectForm.querySelector('[name=title]').addEventListener('input', e => {
+projectForm.querySelector('[name=pt_title]').addEventListener('input', e => {
   if (!editingId) {
     slugInput.value = slugify(e.target.value)
   }
@@ -1172,11 +1295,13 @@ projectForm.onsubmit = async e => {
   e.preventDefault()
   const fd = new FormData(projectForm)
   pdMsg.textContent = ''
-  pdSave.textContent = 'Salvando...'
+  pdSave.textContent = 'Saving...'
   pdSave.disabled = true
 
   try {
-    const slug = fd.get('slug').trim() || slugify(fd.get('title') || 'projeto')
+    const slug = slugify(fd.get('slug').trim() || fd.get('pt_title') || 'project')
+    const ptTitle = fd.get('pt_title').trim()
+    if (!ptTitle) { setLangTab('proj', 'pt'); throw new Error('Fill in the Portuguese title.') }
 
     // Upload image if pending
     let coverUrl = fd.get('cover_image').trim() || null
@@ -1186,20 +1311,31 @@ projectForm.onsubmit = async e => {
       } catch (uploadErr) {
         // Upload falhou: não salva o projeto, para não apagar a capa atual
         console.error('[admin] upload da capa falhou', uploadErr)
-        showToast('Falha no upload da imagem: ' + (uploadErr.message || uploadErr) + '. O projeto não foi salvo.', true)
+        showToast('Image upload failed: ' + (uploadErr.message || uploadErr) + '. The project was not saved.', true)
         return
       }
     }
 
+    // locale_pt / locale_en are JSON objects { title, excerpt, description }; other keys already stored are kept
+    const cur = editingId ? (projects.find(p => p.id == editingId) || {}) : {}
+    const loc = (l, base) => {
+      const o = { ...asObj(base) }
+      ;['title', 'excerpt', 'description'].forEach(k => { const v = String(fd.get(l + '_' + k) || '').trim(); if (v) o[k] = v; else delete o[k] })
+      return Object.keys(o).length ? o : null
+    }
     const payload = {
       slug,
-      title:        fd.get('title').trim(),
+      title:        ptTitle,
       client:       fd.get('client').trim() || null,
-      category:     fd.get('category').trim() || null,
+      category:     csv(fd.get('category')),
+      tags:         csv(fd.get('tags')),
       year:         fd.get('year') ? parseInt(fd.get('year')) : null,
       order_index:  fd.get('order_index') !== '' ? parseInt(fd.get('order_index')) : 0,
-      locale_pt:    fd.get('locale_pt').trim() || null,
-      locale_en:    fd.get('locale_en').trim() || null,
+      excerpt:      fd.get('pt_excerpt').trim() || null,
+      description:  fd.get('pt_description').trim() || null,
+      locale_pt:    loc('pt', cur.locale_pt),
+      locale_en:    loc('en', cur.locale_en),
+      images:       lines(fd.get('images')),
       cover_image:  coverUrl,
       published:    fd.get('published') === 'on',
       featured:     fd.get('featured') === 'on',
@@ -1218,12 +1354,12 @@ projectForm.onsubmit = async e => {
     projects.sort((a, b) => (a.order_index ?? 999) - (b.order_index ?? 999))
     renderProjects()
     closeDrawer()
-    showToast(editingId ? 'Projeto atualizado.' : 'Projeto criado.')
+    showToast(editingId ? 'Project updated.' : 'Project created.')
     pendingImageFile = null
   } catch (err) {
     pdMsg.textContent = err.message
   } finally {
-    pdSave.textContent = 'Salvar projeto'
+    pdSave.textContent = 'Save project'
     pdSave.disabled = false
   }
 }
@@ -1233,17 +1369,17 @@ pdDelete.onclick = () => {
   const p = projects.find(x => x.id == editingId)
   if (!p) return
   showConfirm(
-    'Excluir projeto',
-    `"${p.title || p.slug}" será removido permanentemente. Essa ação não pode ser desfeita.`,
+    'Delete project',
+    `"${p.title || p.slug}" will be permanently deleted. This cannot be undone.`,
     async () => {
       try {
         await sb.remove('projects', editingId)
         projects = projects.filter(x => x.id != editingId)
         renderProjects()
         closeDrawer()
-        showToast('Projeto excluído.')
+        showToast('Project deleted.')
       } catch (err) {
-        showToast('Erro ao excluir: ' + err.message, true)
+        showToast('Could not delete: ' + err.message, true)
       }
     }
   )
@@ -1288,7 +1424,7 @@ presSlugInput.addEventListener('blur', function() {
 
 function fmtDate(iso) {
   if (!iso) return ''
-  return new Date(iso).toLocaleDateString('pt-BR', {day:'2-digit',month:'short',year:'numeric'})
+  return new Date(iso).toLocaleDateString('en-GB', {day:'2-digit',month:'short',year:'numeric'})
 }
 
 function renderPresentations() {
@@ -1297,7 +1433,7 @@ function renderPresentations() {
   hide(presEmpty)
   presentations.forEach(p => {
     const isMatriz = p.is_matriz
-    const name = p.name || 'Sem nome'
+    const name = p.name || 'Untitled'
     const dateStr = fmtDate(p.updated_at || p.created_at)
     const card = document.createElement('div')
     card.className = 'pres-card' + (isMatriz ? ' pres-card--matriz' : '')
@@ -1308,13 +1444,12 @@ function renderPresentations() {
       </div>
       <div class="pres-card__body">
         <p class="pres-card__name">${name}</p>
-        <p class="pres-card__meta">${isMatriz ? 'Apresentação base' : 'Atualizada ' + dateStr}</p>
+        <p class="pres-card__meta">${isMatriz ? 'Base presentation' : 'Updated ' + dateStr}</p>
         <div class="pres-card__actions">
-          <a class="pc-btn pc-btn--or" href="https://intro.ojo-studio.com/${p.slug || p.id}" target="_blank">Abrir</a>
-          <button class="pc-btn" data-edit="${p.id}">Editar</button>
-          ${!isMatriz ? `<button class="pc-btn" data-pdf="${p.id}">PDF</button>` : ''}
-          ${!isMatriz ? `<button class="pc-btn" data-copy="${p.slug || p.id}">Copiar link</button>` : ''}
-          ${!isMatriz ? `<button class="pc-btn pc-btn--danger" data-del="${p.id}">Excluir</button>` : ''}
+          <a class="pc-btn pc-btn--or" href="https://intro.ojo-studio.com/${p.slug || p.id}" target="_blank">Open</a>
+          <button class="pc-btn" data-edit="${p.id}">Edit</button>
+          ${!isMatriz ? `<button class="pc-btn" data-copy="${p.slug || p.id}">Copy link</button>` : ''}
+          ${!isMatriz ? `<button class="pc-btn pc-btn--danger" data-del="${p.id}">Delete</button>` : ''}
         </div>
       </div>`
     presGrid.appendChild(card)
@@ -1327,28 +1462,25 @@ function renderPresentations() {
     b.onclick = () => {
       const url = `https://intro.ojo-studio.com/${b.dataset.copy}`
       navigator.clipboard.writeText(url).then(() => {
-        const orig = b.textContent; b.textContent = 'Copiado!'; b.disabled = true
+        const orig = b.textContent; b.textContent = 'Copied'; b.disabled = true
         setTimeout(() => { b.textContent = orig; b.disabled = false }, 2000)
-      }).catch(() => prompt('Copie o link:', url))
+      }).catch(() => showToast('Copy this link: ' + url))
     }
-  })
-  presGrid.querySelectorAll('[data-pdf]').forEach(b => b.onclick = () => {
-    window.open(`/?pid=${b.dataset.pdf}&print=1`, '_blank') // admin e apresentação no mesmo domínio
   })
   presGrid.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
     const p = presentations.find(x => x.id == b.dataset.del)
     if (!p) return
     showConfirm(
-      'Excluir apresentação',
-      `"${p.name}" será removida permanentemente.`,
+      'Delete presentation',
+      `"${p.name}" will be permanently deleted.`,
       async () => {
         try {
           await sb.remove('presentations', p.id)
           presentations = presentations.filter(x => x.id !== p.id)
           renderPresentations()
-          showToast('Apresentação excluída.')
+          showToast('Presentation deleted.')
         } catch(err) {
-          showToast('Erro ao excluir: ' + err.message, true)
+          showToast('Could not delete: ' + err.message, true)
         }
       }
     )
@@ -1363,7 +1495,7 @@ async function loadPresentations() {
     presLoaded = true
     renderPresentations()
   } catch(err) {
-    showToast('Erro ao carregar apresentações: ' + err.message, true)
+    showToast('Could not load presentations: ' + err.message, true)
   }
 }
 
@@ -1374,7 +1506,7 @@ function openPresDrawer(id) {
   if (id) {
     const p = presentations.find(x => x.id === id)
     if (!p) return
-    presDrawerTitle.textContent = p.is_matriz ? 'Editar Matriz' : 'Editar apresentação'
+    presDrawerTitle.textContent = p.is_matriz ? 'Edit base presentation' : 'Edit presentation'
     presForm.elements['pres_name'].value = p.name || ''
     presForm.elements['pres_slug'].value = p.slug || ''
     presSlugPreview.textContent = p.slug || '...'
@@ -1383,7 +1515,7 @@ function openPresDrawer(id) {
     presFill(st)
     presDelete.style.display = p.is_matriz ? 'none' : ''
   } else {
-    presDrawerTitle.textContent = 'Nova apresentação'
+    presDrawerTitle.textContent = 'New presentation'
     presDelete.style.display = 'none'
     presSlugPreview.textContent = '...'
     presSlugManual = false
@@ -1408,7 +1540,7 @@ $('btnNewPres').onclick = async () => {
   editingPresId = null
   presMsg.textContent = ''
   presForm.reset()
-  presDrawerTitle.textContent = 'Nova apresentação'
+  presDrawerTitle.textContent = 'New presentation'
   presFill(baseTexts)
   presDelete.style.display = 'none'
   show(presDrawer)
@@ -1419,17 +1551,17 @@ presDelete.onclick = () => {
   const p = presentations.find(x => x.id == editingPresId)
   if (!p) return
   showConfirm(
-    'Excluir apresentação',
-    `"${p.name}" será removida permanentemente.`,
+    'Delete presentation',
+    `"${p.name}" will be permanently deleted.`,
     async () => {
       try {
         await sb.remove('presentations', p.id)
         presentations = presentations.filter(x => x.id !== p.id)
         renderPresentations()
         closePresDrawer()
-        showToast('Apresentação excluída.')
+        showToast('Presentation deleted.')
       } catch(err) {
-        showToast('Erro ao excluir: ' + err.message, true)
+        showToast('Could not delete: ' + err.message, true)
       }
     }
   )
@@ -1438,7 +1570,7 @@ presDelete.onclick = () => {
 presForm.onsubmit = async e => {
   e.preventDefault()
   presSave.disabled = true
-  presSave.textContent = 'Salvando…'
+  presSave.textContent = 'Saving...'
   presMsg.textContent = ''
   try {
     const fd = new FormData(presForm)
@@ -1449,9 +1581,9 @@ presForm.onsubmit = async e => {
     PRES_FIELDS.forEach(([sid, k]) => { slide_texts[sid] = slide_texts[sid] || {}; slide_texts[sid][k] = String(fd.get(sid + '_' + k) || '').trim() })
     const pSlug = fd.get('pres_slug').trim()
     // /admin é o endereço do painel em intro.ojo-studio.com: não pode ser slug de apresentação
-    if (pSlug === 'admin') throw new Error('O slug "admin" é reservado. Escolha outro.')
+    if (pSlug === 'admin') throw new Error('The slug "admin" is reserved. Choose another one.')
     const payload = {
-      name: fd.get('pres_name').trim() || 'Nova Apresentação',
+      name: fd.get('pres_name').trim() || 'New presentation',
       slug: pSlug || null,
       slide_texts,
       updated_at: new Date().toISOString()
@@ -1466,11 +1598,11 @@ presForm.onsubmit = async e => {
     }
     renderPresentations()
     closePresDrawer()
-    showToast(editingPresId ? 'Apresentação atualizada.' : 'Apresentação criada.')
+    showToast(editingPresId ? 'Presentation updated.' : 'Presentation created.')
   } catch(err) {
     presMsg.textContent = err.message
   } finally {
-    presSave.textContent = 'Salvar'
+    presSave.textContent = 'Save'
     presSave.disabled = false
   }
 }
@@ -1479,6 +1611,272 @@ presForm.onsubmit = async e => {
 document.querySelectorAll('.side__link[data-tab="apresentacao"]').forEach(btn => {
   btn.addEventListener('click', () => { if (!presLoaded) loadPresentations() })
 })
+
+
+/* ═══════════════════════════════════════════════════════════════
+   SHARED FORM HELPERS
+   ═══════════════════════════════════════════════════════════════ */
+// PT / EN tabs inside a drawer
+document.querySelectorAll('.lang-tabs').forEach(tabs => {
+  tabs.querySelectorAll('.lang-tab').forEach(b => b.onclick = () => setLangTab(tabs.dataset.scope, b.dataset.l))
+})
+function setLangTab(scope, l) {
+  document.querySelectorAll(`.lang-tabs[data-scope="${scope}"] .lang-tab`).forEach(x => x.classList.toggle('on', x.dataset.l === l))
+  document.querySelectorAll(`.lang-pane[data-scope="${scope}"]`).forEach(x => x.classList.toggle('on', x.dataset.l === l))
+}
+// character counters for every field with a limit
+function updCount(el) {
+  let c = el.nextElementSibling && el.nextElementSibling.classList.contains('count') ? el.nextElementSibling : null
+  if (!c) { c = document.createElement('em'); c.className = 'count'; el.after(c) }
+  const n = el.value.length, m = +el.maxLength
+  c.textContent = n + ' / ' + m
+  c.classList.toggle('near', n >= m * 0.9)
+}
+document.querySelectorAll('[data-count]').forEach(el => { el.addEventListener('input', () => updCount(el)); updCount(el) })
+function refreshCounts(form) { form.querySelectorAll('[data-count]').forEach(updCount) }
+const csv = s => String(s || '').split(',').map(x => x.trim()).filter(Boolean)
+const lines = s => String(s || '').split(/\n+/).map(x => x.trim()).filter(Boolean)
+const asObj = v => (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}
+
+/* ═══════════════════════════════════════════════════════════════
+   DECK CASES (sales presentation)
+   ═══════════════════════════════════════════════════════════════ */
+const DECK_BUCKET = 'deck'
+const RESERVED = ['cover','faz','reacao','pmr','premios','clientes','testar','conversa','processo','modelos','europa','proximo','fim','admin']
+let dcases = [], casesLoaded = false, editingCaseId = null
+const caseList = $('caseList'), casesEmpty = $('casesEmpty'), caseDrawer = $('caseDrawer'), caseForm = $('caseForm')
+const cdMsg = $('cdMsg'), cdSave = $('cdSave'), cdDelete = $('cdDelete'), cdTitle = $('cdTitle'), caseSlug = $('caseSlug'), caseFile = $('caseFile')
+const CE = n => caseForm.elements[n]
+
+async function loadCases(force) {
+  if (casesLoaded && !force) return
+  try {
+    dcases = await sb.select('deck_cases', { order: 'order_index.asc,created_at.asc' })
+    casesLoaded = true
+  } catch (err) {
+    dcases = []
+    showToast('Could not load deck cases: ' + err.message, true)
+  }
+  renderCases()
+}
+
+function renderCases() {
+  caseList.innerHTML = ''
+  toggle(casesEmpty, !dcases.length)
+  dcases.forEach((c, i) => {
+    const pt = asObj(c.pt), ka = !!(pt.aspects && (pt.aspects.items || []).length)
+    const m = (c.media || []).find(x => x && (x.img || x.poster))
+    const row = document.createElement('div')
+    row.className = 'case-row' + (c.published ? '' : ' off')
+    row.draggable = true
+    row.dataset.id = c.id
+    row.innerHTML = `
+      <span class="case-row__grip" aria-hidden="true">⋮⋮</span>
+      <span class="case-row__n">${String(i + 1).padStart(2, '0')}</span>
+      <span class="case-row__img">${m ? `<img src="${escHtml(m.img || m.poster)}" alt="">` : ''}</span>
+      <span class="case-row__name"><strong>${escHtml(c.name)}</strong><small>${escHtml(pt.tags || '')}</small></span>
+      <span class="case-row__pills">
+        ${c.published ? '' : '<span class="proj-card__pill proj-card__pill--off">Not in deck</span>'}
+        ${c.published ? (c.default_visible ? '<span class="proj-card__pill proj-card__pill--on">Visible by default</span>' : '<span class="proj-card__pill proj-card__pill--off">Hidden by default</span>') : ''}
+        ${ka ? '<span class="proj-card__pill proj-card__pill--off">+ Key aspects</span>' : ''}
+      </span>`
+    row.onclick = () => openCaseDrawer(c.id)
+    row.ondragstart = e => { row.classList.add('dragging'); e.dataTransfer.setData('text/plain', c.id) }
+    row.ondragend = () => row.classList.remove('dragging')
+    row.ondragover = e => { e.preventDefault(); row.classList.add('over') }
+    row.ondragleave = () => row.classList.remove('over')
+    row.ondrop = e => { e.preventDefault(); row.classList.remove('over'); moveCase(e.dataTransfer.getData('text/plain'), c.id) }
+    caseList.appendChild(row)
+  })
+}
+
+async function moveCase(fromId, toId) {
+  const a = dcases.findIndex(x => x.id === fromId), b = dcases.findIndex(x => x.id === toId)
+  if (a < 0 || b < 0 || a === b) return
+  const prev = dcases.map(x => ({ id: x.id, o: x.order_index }))
+  dcases.splice(b, 0, dcases.splice(a, 1)[0])
+  dcases.forEach((x, i) => x.order_index = i)
+  renderCases()
+  try {
+    for (const x of dcases) {
+      const p = prev.find(y => y.id === x.id)
+      if (p.o !== x.order_index) await sb.update('deck_cases', x.id, { order_index: x.order_index, updated_at: new Date().toISOString() })
+    }
+    showToast('Order saved.')
+  } catch (err) {
+    showToast('Order not saved: ' + err.message, true)
+    loadCases(true)
+  }
+}
+
+function setThumb(name) {
+  const t = caseForm.querySelector(`[data-thumb="${name}"]`)
+  if (!t) return
+  const v = (CE(name).value || '').trim()
+  t.innerHTML = v && !/\.(webm|mp4)(\?|$)/i.test(v) ? `<img src="${escHtml(v)}" alt="">` : (v ? '<i>video</i>' : '')
+}
+caseForm.querySelectorAll('[data-thumb]').forEach(t => CE(t.dataset.thumb).addEventListener('input', () => setThumb(t.dataset.thumb)))
+
+let upTarget = null
+caseForm.querySelectorAll('[data-up]').forEach(b => b.onclick = () => {
+  const slug = (caseSlug.value || '').trim()
+  if (!/^[a-z0-9-]+$/.test(slug)) { cdMsg.textContent = 'Fill in the slug before uploading files.'; return }
+  upTarget = b
+  caseFile.accept = b.dataset.accept
+  caseFile.value = ''
+  caseFile.click()
+})
+caseFile.onchange = async () => {
+  const f = caseFile.files[0], b = upTarget
+  if (!f || !b) return
+  if (f.size > 50 * 1024 * 1024) { cdMsg.textContent = 'File larger than 50 MB. Compress it first.'; return }
+  const name = b.dataset.up, slug = caseSlug.value.trim()
+  const ext = (f.name.split('.').pop() || 'bin').toLowerCase()
+  b.textContent = 'Uploading...'; b.disabled = true; cdSave.disabled = true
+  try {
+    const url = await sb.uploadFile(DECK_BUCKET, `cases/${slug}/${name}-${Date.now()}.${ext}`, f)
+    CE(name).value = url
+    setThumb(name)
+    cdMsg.textContent = ''
+  } catch (err) {
+    cdMsg.textContent = 'Upload failed: ' + err.message
+  } finally {
+    b.textContent = 'Upload'; b.disabled = false; cdSave.disabled = false
+  }
+}
+
+function fillLang(l, d) {
+  d = asObj(d)
+  const st = asObj(d.stat), A = asObj(d.aspects), N = asObj(d.notes), it = A.items || []
+  CE(l + '_tags').value = d.tags || ''
+  ;['a', 'b', 'c'].forEach(k => CE(l + '_' + k).value = d[k] || '')
+  CE(l + '_stat_n').value = st.n || ''
+  CE(l + '_stat_l').value = st.l || ''
+  ;[1, 2, 3].forEach(i => { const x = asObj(it[i - 1]); CE(`${l}_k${i}_t`).value = x.t || ''; CE(`${l}_k${i}_d`).value = x.d || '' })
+  CE(l + '_foot').value = A.foot || ''
+  CE(l + '_when').value = N.when || ''
+  CE(l + '_talk').value = N.talk || ''
+}
+
+function openCaseDrawer(id) {
+  editingCaseId = id || null
+  caseForm.reset()
+  cdMsg.textContent = ''
+  setLangTab('case', 'pt')
+  const c = id ? dcases.find(x => x.id === id) : null
+  if (id && !c) return
+  if (c) {
+    cdTitle.textContent = c.name
+    cdDelete.style.visibility = 'visible'
+    CE('g_name').value = c.name || ''
+    caseSlug.value = c.slug
+    caseSlug.readOnly = true
+    $('caseSlugNote').textContent = 'Internal id. Saved presentations use it to remember order and visibility, so it cannot be changed.'
+    CE('g_published').checked = c.published !== false
+    CE('g_default_visible').checked = !!c.default_visible
+    CE('g_logo').value = c.logo || ''
+    CE('g_logo_h').value = c.logo_h || ''
+    CE('g_badge').value = (c.badges || [])[0] || ''
+    CE('g_rb1').value = (c.round_badges || [])[0] || ''
+    CE('g_rb2').value = (c.round_badges || [])[1] || ''
+    ;[1, 2, 3].forEach(i => { const m = asObj((c.media || [])[i - 1]); CE(`m${i}_img`).value = m.img || m.poster || ''; CE(`m${i}_video`).value = m.video || '' })
+    fillLang('pt', c.pt)
+    fillLang('en', c.en)
+  } else {
+    cdTitle.textContent = 'New case'
+    cdDelete.style.visibility = 'hidden'
+    caseSlug.readOnly = false
+    $('caseSlugNote').textContent = 'Internal id. Lowercase letters, numbers and hyphens. Cannot be changed later.'
+    CE('g_published').checked = true
+    CE('g_default_visible').checked = false
+  }
+  caseForm.querySelectorAll('[data-thumb]').forEach(t => setThumb(t.dataset.thumb))
+  refreshCounts(caseForm)
+  show(caseDrawer)
+  caseDrawer.querySelector('.drawer__body').scrollTop = 0
+  document.body.style.overflow = 'hidden'
+}
+function closeCaseDrawer() { hide(caseDrawer); document.body.style.overflow = '' }
+caseDrawer.querySelectorAll('[data-close-case]').forEach(el => el.onclick = closeCaseDrawer)
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCaseDrawer() })
+$('btnNewCase').onclick = async () => { await loadCases(); openCaseDrawer(null) }
+CE('g_name').addEventListener('input', () => { if (!editingCaseId) caseSlug.value = slugify(CE('g_name').value) })
+caseSlug.addEventListener('blur', () => { if (!caseSlug.readOnly) caseSlug.value = slugify(caseSlug.value) })
+
+const val = n => String(CE(n).value || '').trim()
+function readLang(l, idx) {
+  const out = { tags: val(l + '_tags'), a: val(l + '_a'), b: val(l + '_b'), c: val(l + '_c') }
+  // EN may translate only the label; the number then comes from PT
+  const sn = val(l + '_stat_n'), sl = val(l + '_stat_l')
+  out.stat = (l === 'pt' ? sn : (sn || sl)) ? Object.assign(sn ? { n: sn } : {}, sl ? { l: sl } : {}) : null
+  const items = idx.map(i => ({ t: val(`${l}_k${i}_t`), d: val(`${l}_k${i}_d`) }))
+  out.aspects = idx.length ? { items, foot: val(l + '_foot') } : null
+  out.notes = { when: val(l + '_when'), talk: val(l + '_talk') }
+  return out
+}
+
+caseForm.onsubmit = async e => {
+  e.preventDefault()
+  cdMsg.textContent = ''
+  const name = val('g_name'), slug = val('g_slug')
+  if (!name) { cdMsg.textContent = 'Fill in the case name.'; return }
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) { cdMsg.textContent = 'Slug: use lowercase letters, numbers and hyphens only.'; return }
+  if (!editingCaseId && RESERVED.includes(slug)) { cdMsg.textContent = `"${slug}" is used by another slide. Choose another slug.`; return }
+  if (!editingCaseId && dcases.some(x => x.slug === slug)) { cdMsg.textContent = 'Another case already uses this slug.'; return }
+  if (!val('g_logo')) { cdMsg.textContent = 'Add the logo.'; return }
+  if (!val('pt_a') || !val('pt_b') || !val('pt_c')) { setLangTab('case', 'pt'); cdMsg.textContent = 'Fill in the challenge, the idea and the evidence in Portuguese.'; return }
+  // aspects keep their position, so the English items stay aligned with the Portuguese ones
+  const idx = [1, 2, 3].filter(i => val(`pt_k${i}_t`) || val(`pt_k${i}_d`))
+  const lh = parseInt(val('g_logo_h'))
+  const payload = {
+    slug, name,
+    published: CE('g_published').checked,
+    default_visible: CE('g_default_visible').checked,
+    logo: val('g_logo'),
+    logo_h: lh > 0 ? lh : null,
+    badges: [val('g_badge')].filter(Boolean),
+    round_badges: [val('g_rb1'), val('g_rb2')].filter(Boolean),
+    media: [1, 2, 3].map(i => { const im = val(`m${i}_img`), v = val(`m${i}_video`); return v ? { video: v, poster: im } : (im ? { img: im } : null) }),
+    pt: readLang('pt', idx),
+    en: readLang('en', idx),
+    updated_at: new Date().toISOString()
+  }
+  cdSave.disabled = true; cdSave.textContent = 'Saving...'
+  try {
+    if (editingCaseId) {
+      delete payload.slug
+      const u = await sb.update('deck_cases', editingCaseId, payload)
+      const i = dcases.findIndex(x => x.id === editingCaseId)
+      if (i >= 0) dcases[i] = { ...dcases[i], ...u }
+    } else {
+      payload.order_index = dcases.reduce((m, x) => Math.max(m, x.order_index ?? 0), -1) + 1
+      dcases.push(await sb.insert('deck_cases', payload))
+    }
+    renderCases()
+    closeCaseDrawer()
+    showToast(editingCaseId ? 'Case updated.' : 'Case created.')
+  } catch (err) {
+    cdMsg.textContent = err.message
+  } finally {
+    cdSave.disabled = false; cdSave.textContent = 'Save case'
+  }
+}
+
+cdDelete.onclick = () => {
+  const c = dcases.find(x => x.id === editingCaseId)
+  if (!c) return
+  showConfirm('Delete case', `"${c.name}" and its Key aspects will be removed from every presentation. This cannot be undone. To keep it for later, turn off "Available in the deck" instead.`, async () => {
+    try {
+      await sb.remove('deck_cases', c.id)
+      dcases = dcases.filter(x => x.id !== c.id)
+      renderCases()
+      closeCaseDrawer()
+      showToast('Case deleted.')
+    } catch (err) { showToast('Could not delete: ' + err.message, true) }
+  })
+}
+
+document.querySelectorAll('.side__link[data-tab="cases"]').forEach(btn => btn.addEventListener('click', () => loadCases()))
 
 /* ═══════════════════════════════════════════════════════════════
    START

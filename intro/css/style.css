@@ -210,3 +210,7 @@ html.can-edit #help .help-edit{display:block}
 /* campos do slide sem cursor de texto para quem só assiste */
 html:not(.can-edit) .cname,html:not(.can-edit) .date,html:not(.can-edit) .fill{cursor:inherit}
 html:not(.can-edit) .fill:hover{border-color:rgba(243,239,232,.22)}
+/* menu de slides: Key aspects presos ao case (arrastar e ocultar pelo case) */
+.ov.ka{border-style:dashed;background:#121214;cursor:pointer}
+.ov.ka .n::before{content:'↳ ';color:var(--mut)}
+.ov.ka .acts .ed{margin-left:auto}

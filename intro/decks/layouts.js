@@ -9,7 +9,7 @@ var rv=function(cls,d,inner,style,tag){return '<'+(tag||'div')+' class="rv '+cls
 var pos=function(x,y,w,h){return 'position:absolute;left:'+x+'px;top:'+y+'px;'+(w!=null?'width:'+w+'px;':'')+(h!=null?'height:'+h+'px;':'')};
 var media=function(m,x,y,w,h,d,cls,tag){
   if(!m)return '';var s='<div class="media '+(cls||'mask')+'" style="'+pos(x,y,w,h)+'--d:'+(d||0)+'">';
-  if(m.video)s+='<video muted loop playsinline preload="none" poster="'+m.poster+'" data-src="'+m.video+'"></video>';
+  if(m.video)s+='<video muted loop playsinline preload="none" poster="'+(m.poster||'')+'" data-src="'+m.video+'"></video>';
   else s+='<img src="'+m.img+'" alt="">';
   if(tag)s+='<span class="tag">'+esc(tag)+'</span>';
   return s+'</div>';
