@@ -211,6 +211,11 @@ img{display:block;max-width:100%}
 .pres-card--matriz{border-color:rgba(255,90,31,.35)!important}
 .pres-card__thumb{aspect-ratio:16/9;background:#0a0a0c;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid var(--edge-s)}
 .pres-card__thumb svg{width:52%;opacity:.65}
+.pres-card__slides{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(11,11,12,.75);border:1px solid var(--edge);opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s,border-color .2s}
+.pres-card__thumb .pres-card__slides svg{width:18px;height:18px;opacity:1;fill:#111113;stroke:var(--paper);stroke-width:1.6}
+.pres-card:hover .pres-card__slides,.pres-card__slides:focus-visible{opacity:1;transform:none}
+.pres-card__slides:hover{border-color:var(--or)}
+.pres-card__thumb .pres-card__slides:hover svg{stroke:var(--or)}
 .pres-card__badge{position:absolute;top:10px;left:10px;font:700 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:20px;background:rgba(255,90,31,.18);color:var(--or);border:1px solid rgba(255,90,31,.3)}
 .pres-card__body{padding:16px}
 .pres-card__name{font:400 17px/1.2 var(--serif);margin-bottom:5px}
@@ -1456,7 +1461,8 @@ function renderPresentations() {
     card.innerHTML = `
       <div class="pres-card__thumb">
         <svg aria-hidden="true"><use href="#ojo-mark"/></svg>
-        ${isMatriz ? '<span class="pres-card__badge">Matriz</span>' : ''}
+        <a class="pres-card__slides" href="https://intro.ojo-studio.com/${p.slug || p.id}?menu=1" title="Open the slides menu of this presentation" aria-label="Open the slides menu of this presentation"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="14" height="10" rx="1.5"/><rect x="3" y="9" width="14" height="10" rx="1.5"/></svg></a>
+        ${isMatriz ? '<span class="pres-card__badge">Base</span>' : ''}
       </div>
       <div class="pres-card__body">
         <p class="pres-card__name">${name}</p>

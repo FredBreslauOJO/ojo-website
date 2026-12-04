@@ -200,7 +200,7 @@ function openNotes(){if(nw&&!nw.closed){nw.focus();renderNotes();return}
   renderNotes()}
 setInterval(function(){if(!nw||nw.closed)return;var t=Math.floor((Date.now()-nT0)/1000),el=nw.document.getElementById('tm');if(el)el.textContent=pad(Math.floor(t/60))+':'+pad(t%60)},1000);
 function next(){go(cur+1)}function prev(){go(cur-1)}
-/* Esc (logado): sai da apresentação e volta para a lista de apresentações do admin */
+/* botão Admin do menu de slides: volta para a lista de apresentações do admin */
 var ADMIN_PRES='https://intro.ojo-studio.com/admin#presentations';
 function toAdmin(){location.href=ADMIN_PRES}
 /* menu de slides: tecla G ou botão "Slides" (só aparece com login); na tela de abertura, dá play antes */
@@ -217,7 +217,7 @@ addEventListener('keydown',function(e){
   else if(k==='ArrowLeft'||k==='PageUp'||k==='ArrowUp'){e.preventDefault();prev()}
   else if(k==='Home')go(0);else if(k==='End')go(list.length-1);
   else if((k==='g'||k==='G')&&canEdit)openOv();
-  else if(k==='Escape'){if(canEdit)toAdmin();else toStart()}
+  else if(k==='Escape'){if(canEdit)openMenu();else toStart()}
   else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
   else if(k==='t'||k==='T'){var m=['auto'].concat(TRS);tmode=m[(m.indexOf(tmode)+1)%m.length];store.set('tmode',tmode);toast('Transition: '+(tmode==='auto'?'mixed (auto)':tmode))}
   else if(k==='h'||k==='H'||k==='?')$('#help').hidden=false;
@@ -394,7 +394,7 @@ $('#startPlay').addEventListener('mouseenter',function(){var v=$('#startPlay vid
 $('#startPlay').addEventListener('mouseleave',function(){var v=$('#startPlay video');if(v)try{v.pause()}catch(e){}});
 setLang(lang);
 $('#ovLang').onclick=function(){switchLang(lang==='en'?'pt':'en')};
-addEventListener('keydown',function(e){if(st.hidden||st.classList.contains('out'))return;e.stopImmediatePropagation();var k=e.key;if(k==='Escape'&&canEdit){toAdmin();return}if((k==='g'||k==='G')&&canEdit){openMenu();return}if(k==='Enter'||k===' ')begin(lang);else if(k==='p'||k==='P')begin('pt');else if(k==='e'||k==='E')begin('en')},true);
+addEventListener('keydown',function(e){if(st.hidden||st.classList.contains('out'))return;e.stopImmediatePropagation();var k=e.key;if((k==='Escape'||k==='g'||k==='G')&&canEdit){openMenu();return}if(k==='Enter'||k===' ')begin(lang);else if(k==='p'||k==='P')begin('pt');else if(k==='e'||k==='E')begin('en')},true);
 addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.key==='l'||e.key==='L')switchLang(lang==='en'?'pt':'en')});
 var casesP=fetch(SB_URL+'/rest/v1/deck_cases?published=eq.true&order=order_index.asc&select=*',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
 var presP=pid?fetch(SB_URL+'/rest/v1/presentations?slug=eq.'+encodeURIComponent(pid)+'&select=id,slide_texts&limit=1',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'}).then(function(r){return r.ok?r.json():[]}).catch(function(e){console.warn('[pres] load failed',e);return null}):Promise.resolve(null);
@@ -407,7 +407,7 @@ Promise.all([casesP,presP]).then(function(res){
 build();
 var h=parseInt(location.hash.slice(1),10);go(isNaN(h)?0:h-1,true);
 (function(){var b=document.createElement('button');b.id='slidesBtn';b.type='button';b.title='Slides menu (G)';b.textContent='Slides';b.addEventListener('click',function(e){e.stopPropagation();openMenu()});document.body.appendChild(b)})();
-refreshAuth().then(function(s){setEditor(s)});
+refreshAuth().then(function(s){setEditor(s);if(s&&q.get('menu')!==null){openMenu();try{history.replaceState(null,'',location.pathname+location.search.replace(/[?&]menu(=[^&]*)?/,'').replace(/^&/,'?')+location.hash)}catch(e){}}});
 if(q.get('play')!==null)begin(q.get('play')==='en'?'en':(q.get('play')==='pt'?'pt':lang));
 window.__pres={canEdit:function(){return canEdit},notes:openNotes,state:function(){return {pid:pid,presId:presId,client:client,hidden:hidden,fills:fills}},go:go,list:function(){return list},count:function(){return list.length}};
 })();
