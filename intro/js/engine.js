@@ -73,6 +73,7 @@ function authHeader(){return 'Bearer '+(canEdit&&auth?auth.access_token:SB_KEY)}
 function refreshAuth(){var s=readSession();if(!s||!s.refresh_token)return Promise.resolve(null);if(sessionValid(s))return Promise.resolve(s);
   return fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.access_token){try{localStorage.setItem('ojo_session',JSON.stringify(d))}catch(e){}return d}return null}).catch(function(){return null})}
 function setEditor(s){auth=s;canEdit=!!s;document.documentElement.classList.toggle('can-edit',canEdit);
+  if(!s&&readSession())toast('Signed out: sign in again at /admin to edit');
   $$('.cname,.date,.fill').forEach(function(n){n.contentEditable=canEdit?'true':'false'})}
 function sbSave(){if(!presId||sbST===null||!canEdit)return;clearTimeout(sbT);sbT=setTimeout(function(){var nx=Object.assign({},sbST,{_state:{ver:DECK.ver||1,client:client,date:dateS,order:order,hidden:hidden,known:baseIds(),custom:custom,edits:store.get('edits',{}),editsEn:store.get('edits.en',{})}});nx.cover=Object.assign({},sbST.cover||{},{client:client||'',date:dateS||''});Object.keys(FIELDS).forEach(function(sid){var o=Object.assign({},nx[sid]||{});FIELDS[sid].forEach(function(k){o[k]=(fills[sid]&&fills[sid][k])||''});nx[sid]=o});sbST=nx;fetch(SB_URL+'/rest/v1/presentations?id=eq.'+presId,{method:'PATCH',headers:{apikey:SB_KEY,Authorization:authHeader(),'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({slide_texts:nx,updated_at:new Date().toISOString()})}).then(function(r){if(!r.ok){console.warn('[pres] save failed',r.status);toast('Not saved: sign in again at /admin');return}return r.json().then(function(d){if(Array.isArray(d)&&!d.length){console.warn('[pres] save blocked');toast('Not saved: no permission')}})}).catch(function(e){console.warn('[pres] save failed',e)})},800)}
 function fillD(s,d){var f=fills[s.id];if(f)Object.keys(f).forEach(function(k){if(f[k])d[k]=f[k]});return d}
@@ -202,6 +203,8 @@ function next(){go(cur+1)}function prev(){go(cur-1)}
 /* Esc (logado): sai da apresentação e volta para a lista de apresentações do admin */
 var ADMIN_PRES='https://intro.ojo-studio.com/admin#presentations';
 function toAdmin(){location.href=ADMIN_PRES}
+/* menu de slides: tecla G ou botão "Slides" (só aparece com login); na tela de abertura, dá play antes */
+function openMenu(){if(!canEdit)return;if(!st.hidden&&!st.classList.contains('out'))begin(lang);openOv()}
 
 /* teclado, roda, toque, clique */
 addEventListener('keydown',function(e){
@@ -391,7 +394,7 @@ $('#startPlay').addEventListener('mouseenter',function(){var v=$('#startPlay vid
 $('#startPlay').addEventListener('mouseleave',function(){var v=$('#startPlay video');if(v)try{v.pause()}catch(e){}});
 setLang(lang);
 $('#ovLang').onclick=function(){switchLang(lang==='en'?'pt':'en')};
-addEventListener('keydown',function(e){if(st.hidden||st.classList.contains('out'))return;e.stopImmediatePropagation();var k=e.key;if(k==='Escape'&&canEdit){toAdmin();return}if(k==='Enter'||k===' ')begin(lang);else if(k==='p'||k==='P')begin('pt');else if(k==='e'||k==='E')begin('en')},true);
+addEventListener('keydown',function(e){if(st.hidden||st.classList.contains('out'))return;e.stopImmediatePropagation();var k=e.key;if(k==='Escape'&&canEdit){toAdmin();return}if((k==='g'||k==='G')&&canEdit){openMenu();return}if(k==='Enter'||k===' ')begin(lang);else if(k==='p'||k==='P')begin('pt');else if(k==='e'||k==='E')begin('en')},true);
 addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.key==='l'||e.key==='L')switchLang(lang==='en'?'pt':'en')});
 var casesP=fetch(SB_URL+'/rest/v1/deck_cases?published=eq.true&order=order_index.asc&select=*',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
 var presP=pid?fetch(SB_URL+'/rest/v1/presentations?slug=eq.'+encodeURIComponent(pid)+'&select=id,slide_texts&limit=1',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},cache:'no-store'}).then(function(r){return r.ok?r.json():[]}).catch(function(e){console.warn('[pres] load failed',e);return null}):Promise.resolve(null);
@@ -403,6 +406,7 @@ Promise.all([casesP,presP]).then(function(res){
   commit()});
 build();
 var h=parseInt(location.hash.slice(1),10);go(isNaN(h)?0:h-1,true);
+(function(){var b=document.createElement('button');b.id='slidesBtn';b.type='button';b.title='Slides menu (G)';b.textContent='Slides';b.addEventListener('click',function(e){e.stopPropagation();openMenu()});document.body.appendChild(b)})();
 refreshAuth().then(function(s){setEditor(s)});
 if(q.get('play')!==null)begin(q.get('play')==='en'?'en':(q.get('play')==='pt'?'pt':lang));
 window.__pres={canEdit:function(){return canEdit},notes:openNotes,state:function(){return {pid:pid,presId:presId,client:client,hidden:hidden,fills:fills}},go:go,list:function(){return list},count:function(){return list.length}};

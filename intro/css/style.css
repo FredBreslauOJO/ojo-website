@@ -262,3 +262,9 @@ html:not(.can-edit) .fill:hover{border-color:rgba(243,239,232,.22)}
 .light .tpl-empty{border-color:rgba(11,11,12,.25)}.orange .tpl-empty{border-color:rgba(11,11,12,.35);color:rgba(11,11,12,.6)}
 .slide .pad .tpl-empty{position:static;height:300px;font-size:24px}
 #overview .ov-end{border-radius:8px;border:1px dashed #3a3a3e;background:#121214;padding:18px;min-height:0}
+
+/* botão do menu de slides: só para quem está logado no admin */
+#slidesBtn{display:none;position:fixed;left:18px;bottom:18px;z-index:96;background:rgba(11,11,12,.6);border:1px solid rgba(243,239,232,.25);color:rgba(243,239,232,.7);border-radius:40px;padding:8px 16px;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(6px);transition:color .2s,border-color .2s,opacity .3s;opacity:.55}
+#slidesBtn:hover{opacity:1;color:var(--or);border-color:var(--or)}
+html.can-edit #slidesBtn{display:block}
+#overview:not([hidden])~#slidesBtn,#editor:not([hidden])~#slidesBtn{display:none!important}
