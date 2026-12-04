@@ -1332,16 +1332,23 @@ projectForm.onsubmit = async e => {
       ;['title', 'excerpt', 'description'].forEach(k => { const v = String(fd.get(l + '_' + k) || '').trim(); if (v) o[k] = v; else delete o[k] })
       return Object.keys(o).length ? o : null
     }
+    // title / excerpt / description no topo da tabela são o texto reserva (o site usa o locale_pt quando existe).
+    // Ao editar, só são sobrescritos se estavam vazios ou iguais ao PT; um texto reserva diferente é mantido.
+    const keepTop = (k, v) => {
+      if (!editingId) return v
+      const old = cur[k], oldPt = asObj(cur.locale_pt)[k]
+      return (old == null || old === '' || old === oldPt) ? (v ?? old) : old
+    }
     const payload = {
       slug,
-      title:        ptTitle,
+      title:        keepTop('title', ptTitle),
       client:       fd.get('client').trim() || null,
       category:     csv(fd.get('category')),
       tags:         csv(fd.get('tags')),
       year:         fd.get('year') ? parseInt(fd.get('year')) : null,
       order_index:  fd.get('order_index') !== '' ? parseInt(fd.get('order_index')) : 0,
-      excerpt:      fd.get('pt_excerpt').trim() || null,
-      description:  fd.get('pt_description').trim() || null,
+      excerpt:      keepTop('excerpt', fd.get('pt_excerpt').trim() || null),
+      description:  keepTop('description', fd.get('pt_description').trim() || null),
       locale_pt:    loc('pt', cur.locale_pt),
       locale_en:    loc('en', cur.locale_en),
       images:       lines(fd.get('images')),
