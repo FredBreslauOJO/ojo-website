@@ -30,7 +30,7 @@ L.cover=function(d){return bg('img/cover-bg.webp')
  +'<div style="position:absolute;left:140px;top:300px">'+title('h1',d.title||['OJO','Studio'],.25,.12)+'</div>'
  +(d.moment?rv('',.6,'<p class="moment">'+tx(d.moment)+'</p>','position:absolute;left:140px;top:650px;width:1180px'):'')
  +'<div class="meta">'+rv('',.8,'<div class="mut" style="font:500 18px var(--sans);letter-spacing:.28em;margin-bottom:14px">'+esc(d.prep||U().prep)+'</div><div class="cname" contenteditable="true" spellcheck="false" data-key="client">'+esc(d.client||U().client)+'</div>')
- +rv('fade',.9,'<div class="date" contenteditable="true" spellcheck="false" data-key="date" title="Clique para editar a data">'+esc(d.date||'')+'</div>')+'</div></div>'};
+ +rv('fade',.9,'<div class="date" contenteditable="true" spellcheck="false" data-key="date" title="Click to edit the date">'+esc(d.date||'')+'</div>')+'</div></div>'};
 
 L.divider=function(d){return bg('img/nebula.webp',1)+rings(1180,140,900,.35)+'<div class="grain"></div><div class="pad">'
  +rv('fade',.1,'<div class="num" style="font-size:26px">'+esc(d.num||'')+'</div>','position:absolute;left:140px;top:140px')

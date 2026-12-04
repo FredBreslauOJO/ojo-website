@@ -1333,7 +1333,7 @@ function renderPresentations() {
     }
   })
   presGrid.querySelectorAll('[data-pdf]').forEach(b => b.onclick = () => {
-    window.open(`intro/index.html?pid=${b.dataset.pdf}&print=1`, '_blank')
+    window.open(`/?pid=${b.dataset.pdf}&print=1`, '_blank') // admin e apresentação no mesmo domínio
   })
   presGrid.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
     const p = presentations.find(x => x.id == b.dataset.del)

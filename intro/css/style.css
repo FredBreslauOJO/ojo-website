@@ -184,8 +184,6 @@ kbd{background:#26262a;border:1px solid #3a3a3f;border-radius:5px;padding:2px 9p
 .st-opts button{display:inline-flex;align-items:center;gap:12px;background:none;color:var(--paper);border:1px solid rgba(243,239,232,.35);border-radius:60px;padding:16px 28px;font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:none;transition:background .3s,border-color .3s,color .3s}
 .st-opts button svg{width:16px;height:16px;fill:currentColor}
 .st-opts button:hover{background:var(--or);border-color:var(--or);color:#0b0b0c}
-.st-opts button.st-edit{border-color:rgba(243,239,232,.18);opacity:.7}
-.st-opts button.st-edit:hover{background:rgba(243,239,232,.12);border-color:rgba(243,239,232,.4);color:var(--paper);opacity:1}
 .st-foot{position:absolute;bottom:30px;font:500 12px var(--sans);letter-spacing:.12em;color:rgba(243,239,232,.45)}
 .badge-img{display:block;height:34px;width:auto;opacity:.92;border-radius:40px}
 .badge-img.round{height:40px;border-radius:50%}
@@ -202,3 +200,13 @@ kbd{background:#26262a;border:1px solid #3a3a3f;border-radius:5px;padding:2px 9p
 .slide.in .rv.dimc{opacity:.38}
 .rowline.focus{border-top-color:var(--or)!important}
 .pick{font:600 var(--t-cap)/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--or);margin-bottom:18px}
+
+/* menu de slides: notas do apresentador discretas */
+#overview header button.ov-quiet{border-color:transparent;background:none;color:var(--mut);padding-left:6px;padding-right:6px;opacity:.7}
+#overview header button.ov-quiet:hover{color:var(--paper);opacity:1;background:none;border-color:transparent}
+/* atalho do menu só aparece para quem edita */
+#help .help-edit{display:none;margin-top:10px}
+html.can-edit #help .help-edit{display:block}
+/* campos do slide sem cursor de texto para quem só assiste */
+html:not(.can-edit) .cname,html:not(.can-edit) .date,html:not(.can-edit) .fill{cursor:inherit}
+html:not(.can-edit) .fill:hover{border-color:rgba(243,239,232,.22)}
